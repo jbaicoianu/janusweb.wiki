@@ -1,7 +1,7 @@
 To check out your own copy of JanusWeb, perform the following steps:
 
 ```sh
-git clone -b next https://github.com/jbaicoianu/elation.git
+git clone https://github.com/jbaicoianu/elation.git
 cd elation
 ./elation web init
 git clone https://github.com/jbaicoianu/elation-engine.git components/engine
