@@ -14,10 +14,10 @@ git clone https://github.com/jbaicoianu/janusweb.git components/janusweb
 Once you have performed these steps, change to the ```components/janusweb``` directory and edit ```scripts/config.js```.  For example, if you intend to host your own copy of JanusWeb at ```http://www.myserver.com/janusweb/``` the following settings would be used:
 
 ```js
-elation.config.set('dependencies.protocol', 'http:');               // "http:" or "https:"
-elation.config.set('dependencies.host', 'www.myserver.com');        // Hostname this release will live on
-elation.config.set('dependencies.rootdir', '/janusweb/');           // Directory this release will live in
-elation.config.set('dependencies.main', 'janusweb.js');             // The main script file for this release
+elation.config.set('dependencies.protocol', 'http:');        // "http:" or "https:"
+elation.config.set('dependencies.host', 'www.myserver.com'); // Hostname this release will live on
+elation.config.set('dependencies.rootdir', '/janusweb/');    // Directory this release will live in
+elation.config.set('dependencies.main', 'janusweb.js');      // The main script file for this release
 
 elation.config.set('janusweb.network.host', 'wss://janusweb.lnq.to:5567');        // Default presence server
 elation.config.set('janusweb.network.corsproxy', 'http://janusweb.lnq.to:8089/'); // CORS proxy URL
