@@ -4,10 +4,10 @@ To check out your own copy of JanusWeb, perform the following steps:
 git clone -b next https://github.com/jbaicoianu/elation.git
 cd elation
 ./elation web init
-git clone https://github.com/jbaicoianu/elation-engine.git components/engine
+git clone https://github.com/jbaicoianu/elation-engine.git     components/engine
 git clone https://github.com/jbaicoianu/cyclone-physics-js.git components/physics
-git clone https://github.com/jbaicoianu/elation-share.git components/share
-git clone https://github.com/jbaicoianu/janusweb.git components/janusweb
+git clone https://github.com/jbaicoianu/elation-share.git      components/share
+git clone https://github.com/jbaicoianu/janusweb.git           components/janusweb
 ./elation component enable engine physics share janusweb
 ```
 
