@@ -15,8 +15,8 @@ Once you have performed these steps, change to the ```components/janusweb``` dir
 
 ```js
 elation.config.set('dependencies.protocol', 'http:');               // "http:" or "https:"
-elation.config.set('dependencies.host', 'www.myserver.com');   // Hostname this release will live on
-elation.config.set('dependencies.rootdir', '/janusweb/');                    // Directory this release will live in
+elation.config.set('dependencies.host', 'www.myserver.com');        // Hostname this release will live on
+elation.config.set('dependencies.rootdir', '/janusweb/');           // Directory this release will live in
 elation.config.set('dependencies.main', 'janusweb.js');             // The main script file for this release
 
 elation.config.set('janusweb.network.host', 'wss://janusweb.lnq.to:5567');        // Default presence server
