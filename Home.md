@@ -1,6 +1,6 @@
 To check out your own copy of JanusWeb, perform the following steps:
 
-```
+```sh
 git clone -b next https://github.com/jbaicoianu/elation.git
 cd elation
 ./elation web init
@@ -11,7 +11,7 @@ git clone https://github.com/jbaicoianu/janusweb.git components/janusweb
 ./elation component enable engine physics share janusweb
 ```
 
-Once you have performed these steps, change to the ```components/janusweb``` directory and edit scripts/config.js.  For example, if you intend to host your own copy of JanusWeb at ```http://www.myserver.com/janusweb/``` the following settings would be used:
+Once you have performed these steps, change to the ```components/janusweb``` directory and edit ```scripts/config.js```.  For example, if you intend to host your own copy of JanusWeb at ```http://www.myserver.com/janusweb/``` the following settings would be used:
 
 ```js
 elation.config.set('dependencies.protocol', 'http:');               // "http:" or "https:"
