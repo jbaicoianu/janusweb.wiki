@@ -17,4 +17,4 @@ The following URLs are good tests of various functionality:
 | The Penguin that Escaped the Zoo | http://amy.vrsites.com/4/424/ | Layered images with transparency |
 | Adventure Story | http://goo.gl/iFo2Mc | sounds, text, obj, textures |
 | Q-ster's Office | http://goo.gl/RP4raZ | obj, negative scale, cull_faces, images, sbs3d, shaders, websurface |
-
+| XXX VR Sites | http://xxxvrsites.com/ | videos (2d, sbs3d),  mirror portal, websurface |
