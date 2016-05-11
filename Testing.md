@@ -19,3 +19,4 @@ The following URLs are good tests of various functionality:
 | Q-ster's Office | http://goo.gl/RP4raZ | obj, negative scale, cull_faces, images, sbs3d, shaders, websurface |
 | XXX VR Sites | http://xxxvrsites.com/ | videos (2d, sbs3d),  mirror portal, websurface |
 | Dot Matrix | http://usagii.net/index.php?p=dotmatrix | Nearest texture filter, transparency, gifs |
+| 404 Page | http://asdf.com/akjdhihriurh | HTTP error translator, OBJ, animated gifs |
