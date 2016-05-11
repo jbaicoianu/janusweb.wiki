@@ -14,7 +14,8 @@ The following URLs are good tests of various functionality:
 | Lobby | http://www.janusvr.com/lobby.html | Portals, lightmaps, particles, sounds, websurfaces, transparency, dae, obj |
 | Playroom | http://q.vrsites.com/playroom/ | default primitives with tex0 and color override, images, websurfaces |
 | Reddit - /r/vrsites | https://www.reddit.com/r/vrsites | Reddit translator, dae, portals with thumbs, lightmaps, websurfaces |
-| The Penguin that Escaped the Zoo | http://amy.vrsites.com/4/424/ | Layered images with transparency |
+| The Penguin that Escaped the Zoo | http://amy.vrsites.com/4/424/ | Layered images with transparency, animated gifs |
 | Adventure Story | http://goo.gl/iFo2Mc | sounds, text, obj, textures |
 | Q-ster's Office | http://goo.gl/RP4raZ | obj, negative scale, cull_faces, images, sbs3d, shaders, websurface |
 | XXX VR Sites | http://xxxvrsites.com/ | videos (2d, sbs3d),  mirror portal, websurface |
+| Dot Matrix | http://usagii.net/index.php?p=dotmatrix | Nearest texture filter, transparency, gifs |
