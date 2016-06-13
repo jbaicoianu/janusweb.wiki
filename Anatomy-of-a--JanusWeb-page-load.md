@@ -6,7 +6,7 @@ In order to maintain interactivity, all assets in JanusWeb are loaded asynchrono
   Base class for assets, which represent an external resource, usually referenced by a URL.  Inherited by ```engine.assets.model```, ```engine.assets.sound```, ```engine.assets.image```, etc.
 
 #### ```janusweb.room```
-  Represents a specific room, referenced by a URL.  
+  Represents a specific room, referenced by a URL.  Consists of a collection of ```janusweb.object```, ```janusweb.video```, ```janusweb.image```, etc. objects.  
 
 #### ```janusweb.object```
   Represents an instance of an ```engine.assets.model``` asset.  Each object has its own independent position and orientation within the room, as well as any other properties which control the styling of this object.  Objects can reference ```engine.assets.image``` and ```engine.assets.video``` assets as textures.
@@ -22,18 +22,18 @@ In order to maintain interactivity, all assets in JanusWeb are loaded asynchrono
 
 
 ## Events
-* janusweb.room
-  * room_load_start
-  * room_load_progress
-  * room_load_end
+Asynchronous loading involves several different loading states, and we want to be able to communicate this for all levels.  For example, a room hasn't completed loading until all of its objects have completed loading, which only happens after all of their assets are complete.  We want to be able to display loading information for the entire room, as well as for each individual object.
 
-* janusweb.object
-  * object_load_start
-  * object_load_progress
-  * object_load_end
+To this end, all async-loading classes will fire the following events:
 
-* engine.assets.base
-  * asset_load_start
-  * asset_load_progress
-  * asset_load_end
+| Event Name      | Fires | When                                                        | Event Data |
+| --------------- | ----- | ----------------------------------------------------------- | ---------- |
+| load_queued     | once  | the object is first requested                               |            |
+| load_start      | once  | the browser has started fetching bytes for this object      |            |
+| load_progress   | many  | some amount of data for this object has loaded              |            |
+| load_processing | once  | all data for this object has finished loading and is about to be processed | | 
+| load_processed  | once  | data for this object has finished parsing                   |            |
+| load_complete   | once  | all of this object's children have fired load_complete      |            |
+
+
 
