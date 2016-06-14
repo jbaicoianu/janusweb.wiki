@@ -14,3 +14,4 @@ This is a page for keeping track of various IPFS hashes for distributed VR conte
 | memorialday16 | alu | [QmNfcePjWkdtU46DVjJaiQ8i8wTTgRQwFwjLG4DtYeynEJ](https://janusweb.metacade.com/#janus.url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmNfcePjWkdtU46DVjJaiQ8i8wTTgRQwFwjLG4DtYeynEJ)
 | minecraft treehouse | shadoxx | [QmRRzKjEu46xQ6Jkqw1iVo7UXFh8sYw96C1dcAqsmq5oLE](https://janusweb.metacade.com/#janus.url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmRRzKjEu46xQ6Jkqw1iVo7UXFh8sYw96C1dcAqsmq5oLE)
 | Quake 3 | nukemarine | [QmPeAPEimyafKJQiHReqj9fAfCUmgRWNPHHYEwftbwdfcx](https://janusweb.metacade.com/#janus.url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmPeAPEimyafKJQiHReqj9fAfCUmgRWNPHHYEwftbwdfcx)
+| Hyrule Castle | Scorpius14 | [QmfZarhDUWWVrzwUavNTeRrma18M9pxjq5cWD4iRVRaour](https://ipfs.io/ipfs/QmfZarhDUWWVrzwUavNTeRrma18M9pxjq5cWD4iRVRaour/)
