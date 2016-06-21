@@ -23,6 +23,50 @@ The following classes and functions are available to user scripts, and will need
 In order to expose a clean public API for user scripts, we're going to use ES6 ```Proxy``` objects.  We already have Elation Engine components to represent all the classes we need to expose, so by using a ```Proxy``` object we can expose only the functions needed by the scripts, and provide an API that is consistent with the native JanusVR scripting engine without having to refactor engine code.
 
 ```javascript
+scriptobjects['janus'] = new elation.proxy(this, {
+  version:           ['property', 'version',       { readonly: true}],
+  versiononline:     ['property', 'versiononline', {readonly: true}],
+  currentkey:        ['property', 'currentkey',    {readonly: true}],
+  chat:              ['property', 'chat.messages', {readonly: true}],
+  networkstatus:     ['property', 'network.status'],
+  networkerror:      ['property', 'network.error'],
+  roomserver:        ['property', 'network.server'],
+  playercount:       ['property', 'currentroom.playercount'],
+  bookmarkurl:       ['property', 'bookmarks.items'],
+  bookmarkthumb:     ['property', 'bookmarks.items'], // FIXME - need to filter?
+  playerlist:        ['property', ''],
+  settings:          ['property', 'settings'],
+  userid:            ['property', 'userId'],
+  avatarlighting:    ['property', 'settings.avatarlighting'],
+
+  currenturl:        ['function', 'getCurrentURL'],
+  tricount:          ['function', 'getTriangleCount'],
+  locked:            ['function', 'isLocked'],
+  getsetting:        ['function', 'getSetting'],
+  setsetting:        ['function', 'setSetting'],
+  roomprogress:      ['function', 'currentroom.getProgress'],
+  launchurl:         ['function', 'loadURL'],
+  navback:           ['function', 'navigateBack'],
+  navforward:        ['function', 'navigateForward'],
+  navhome:           ['function', 'navigateHome'],
+  chatsend:          ['function', 'chat.send'],
+  sync:              ['function', 'currentroom.sync'],
+  reset:             ['function', 'reset'],
+  quit:              ['function', 'quit'],
+  focus:             ['function', 'focus'],
+  unfocus:           ['function', 'blur'],
+  saveroom:          ['function', 'saveRoom'],
+  roomcode:          ['function', 'getRoomCode'],
+  setroomcode:       ['function', 'setRoomCode'],
+  setuserid:         ['function', 'setUsername'],
+  getuserid:         ['function', 'getUsername'],
+  setavatarlighting: ['function', 'setAvatarLighting'],
+  getavatarlighting: ['function', 'getAvatarLighting'],
+  resetavatar:       ['function', 'resetAvatar'],
+  hasFocus:          ['function', 'hasFocus']
+});
+```
+```javascript
 scriptobjects['room'] = new elation.proxy(currentroom, {
   url:           ['property', 'url', { readonly: true}],
   objects:       ['property', 'jsobjects'],
