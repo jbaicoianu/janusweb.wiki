@@ -92,3 +92,26 @@ scriptobjects['room'] = new elation.proxy(currentroom, {
   onKeyUp:       ['callback', 'keyup']
 });
 ```
+```javascript
+scriptobjects['player'] = new elation.proxy(player, {
+  pos:           ['property', 'properties.position'],
+  //eye_pos:       ['property', 'eyes.properties.position'],
+  head_pos:       ['property', 'head.properties.position'],
+  //cursor_pos:    ['property', 'properties.cursor_position'],
+  //cursor_xdir:    ['property', 'properties.cursor_xdir'],
+  //cursor_ydir:    ['property', 'properties.cursor_ydir'],
+  //cursor_zdir:    ['property', 'properties.cursor_zdir'],
+  view_dir:      ['property', 'vectors.view_forward'],
+  dir:      ['property', 'vectors.forward'],
+  userid:      ['property', 'properties.player_id'],
+  //url:      ['property', 'currenturl'],
+  //hmd_enabled:      ['property', 'hmd_enabled'],
+  //cursor_active:      ['property', 'cursor_active'],
+  //cursor_object:      ['property', 'cursor_object'],
+  //lookat_object:      ['property', 'lookat_object'],
+  //lookat_pos:    ['property', 'properties.lookat_position'],
+  //lookat_xdir:    ['property', 'properties.lookat_xdir'],
+  //lookat_ydir:    ['property', 'properties.lookat_ydir'],
+  //lookat_zdir:    ['property', 'properties.lookat_zdir'],
+});
+```
