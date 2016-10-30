@@ -40,24 +40,30 @@ To this end, all async-loading classes will fire the following events:
 Assets in Elation Engine are loaded using WebWorkers, which lets the operating system handle them in a multithreaded or multiprocess way.  This allows the main thread to continue operating uninterrupted even while parsing very large assets, but it also makes the whole system a lot more complicated.
 
 ```
+/*
+  -> means async call in main thread
+  +> means async call in worker
+*/
+
 elation.engine.assets.fetch('model', modelid);
- -> elation.engine.assets.model.getInstance(modelid)
-    -> if (loaded) { 
+    elation.engine.assets.model.getInstance(modelid)
+        if (loaded) { 
            model = cloneModel(); 
            assignTextures(model); 
            return model; 
-    -> } else {
+        } else {
            displayPlaceholder()
            +>  elation.engine.assetworker.model.load()
-               +> elation.net.xhr()
-                  +> elation.engine.assetworker.model.onload()
-                     +> elation.engine.assetworker.model_obj.parse()
-                     +> postMessage(model.toJSON())
+                  elation.net.xhr()
+                  +>  elation.engine.assetworker.model.onload()
+                          elation.engine.assetworker.model_obj.parse()
+                          postMessage(model.toJSON())
            -> handleLoadJSON(json)
                   THREE.ObjectLoader.parse(json)
                   removePlaceholder()
                   model = cloneModel()
                   extractTextures(model)
                   assignTextures(model)
-              return model;
+                  return model;
+        }
 ```
