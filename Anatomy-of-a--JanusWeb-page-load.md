@@ -58,14 +58,14 @@ elation.engine.assets.fetch('model', modelid);
                   +>  elation.engine.assetworker.model.onload(data)
                           if (this.contentIsGzipped(data)) data = pako.inflate(data); 
                           var parser = this.getParser(type);
-                          var model = parser.parse(data)
-                          postMessage(model.toJSON())
+                          var modeldata = parser.parse(data)
+                          postMessage(modeldata.toJSON())
            -> handleLoadJSON(json)
                   this.model = THREE.ObjectLoader.parse(json)
-                  this.removePlaceholder()
                   var model = this.model.clone()
-                  extractTextures(model)
-                  assignTextures(model)
+                  this.removePlaceholder()
+                  this.extractTextures(model)
+                  this.assignTextures(model)
                   return model;
         }
 ```
