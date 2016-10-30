@@ -55,8 +55,10 @@ elation.engine.assets.fetch('model', modelid);
            this.displayPlaceholder()
            +>  elation.engine.assetworker.model.load()
                   elation.net.xhr()
-                  +>  elation.engine.assetworker.model.onload()
-                          elation.engine.assetworker.model_obj.parse()
+                  +>  elation.engine.assetworker.model.onload(data)
+                          if (this.contentIsGzipped(data)) data = pako.inflate(data); 
+                          var parser = this.getParser(type);
+                          var model = parser.parse(data)
                           postMessage(model.toJSON())
            -> handleLoadJSON(json)
                   this.model = THREE.ObjectLoader.parse(json)
