@@ -47,21 +47,21 @@ Assets in Elation Engine are loaded using WebWorkers, which lets the operating s
 
 elation.engine.assets.fetch('model', modelid);
     elation.engine.assets.model.getInstance(modelid)
-        if (loaded) { 
-           model = cloneModel(); 
-           assignTextures(model); 
+        if (this.loaded) { 
+           var model = this.model.clone(); 
+           this.assignTextures(model); 
            return model; 
         } else {
-           displayPlaceholder()
+           this.displayPlaceholder()
            +>  elation.engine.assetworker.model.load()
                   elation.net.xhr()
                   +>  elation.engine.assetworker.model.onload()
                           elation.engine.assetworker.model_obj.parse()
                           postMessage(model.toJSON())
            -> handleLoadJSON(json)
-                  THREE.ObjectLoader.parse(json)
-                  removePlaceholder()
-                  model = cloneModel()
+                  this.model = THREE.ObjectLoader.parse(json)
+                  this.removePlaceholder()
+                  var model = this.model.clone()
                   extractTextures(model)
                   assignTextures(model)
                   return model;
