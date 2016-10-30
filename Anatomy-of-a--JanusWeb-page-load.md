@@ -52,20 +52,22 @@ elation.engine.assets.fetch('model', modelid);
            this.assignTextures(model); 
            return model; 
         } else {
-           this.displayPlaceholder()
+           this.displayPlaceholder();
            +>  elation.engine.assetworker.model.load()
                   elation.net.xhr()
                   +>  elation.engine.assetworker.model.onload(data)
-                          if (this.contentIsGzipped(data)) data = pako.inflate(data); 
+                          if (this.contentIsGzipped(data)) data = pako.inflate(data);
+                          var type = this.detectContentType(data);
                           var parser = this.getParser(type);
-                          var modeldata = parser.parse(data)
-                          postMessage(modeldata.toJSON())
+                          var modeldata = parser.parse(data);
+                          postMessage(modeldata.toJSON());
            -> handleLoadJSON(json)
                   this.model = THREE.ObjectLoader.parse(json)
                   var model = this.model.clone()
                   this.removePlaceholder()
                   this.extractTextures(model)
                   this.assignTextures(model)
+                  elation.events.fire({type: 'asset_load', element: this});
                   return model;
         }
 ```
