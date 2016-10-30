@@ -39,6 +39,7 @@ To this end, all async-loading classes will fire the following events:
 ## Worker Loader
 Assets in Elation Engine are loaded using WebWorkers, which lets the operating system handle them in a multithreaded or multiprocess way.  This allows the main thread to continue operating uninterrupted even while parsing very large assets, but it also makes the whole system a lot more complicated.
 
+```
 elation.engine.assets.fetch('model', modelid);
  -> elation.engine.assets.model.getInstance(modelid)
     -> if (loaded) { 
@@ -59,3 +60,4 @@ elation.engine.assets.fetch('model', modelid);
                   extractTextures(model)
                   assignTextures(model)
               return model;
+```
