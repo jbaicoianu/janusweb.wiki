@@ -41,8 +41,8 @@ Assets in Elation Engine are loaded using WebWorkers, which lets the operating s
 
 ```
 /*
-  -> means async call in main thread
-  +> means async call in worker
+  -eventname> means async event handler in main thread
+  +eventname> means async event handler in worker
 */
 
 elation.engine.assets.fetch('model', modelid);
@@ -53,19 +53,26 @@ elation.engine.assets.fetch('model', modelid);
            return model; 
         } else {
            this.displayPlaceholder();
-           +>  elation.engine.assetworker.model.load()
+           this.loadWithWorker();
+           +onmessage>  elation.engine.assetworker.model.load()
                   elation.net.xhr()
-                  +>  elation.engine.assetworker.model.onload(data)
+                  +onload>  elation.engine.assetworker.model.onload(data)
                           if (this.contentIsGzipped(data)) data = pako.inflate(data);
                           var type = this.detectContentType(data);
                           var parser = this.getParser(type);
                           var modeldata = parser.parse(data);
                           postMessage(modeldata.toJSON());
-           -> handleLoadJSON(json)
+           -onmessage> handleLoadJSON(json)
                   this.model = THREE.ObjectLoader.parse(json)
                   var model = this.model.clone()
                   this.removePlaceholder()
                   this.extractTextures(model)
+                      for (m in model.materials) {
+                          for (t in ['map', 'normalMap', 'specularMap', 'lightMap', 'envMap']) {
+                              var img = m[t].image;
+                              m[t] = elation.engine.assets.find('image', img.src);
+                          }
+                      }
                   this.assignTextures(model)
                   elation.events.fire({type: 'asset_load', element: this});
                   return model;
