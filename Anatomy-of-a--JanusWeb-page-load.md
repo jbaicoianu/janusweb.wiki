@@ -28,12 +28,12 @@ To this end, all async-loading classes will fire the following events:
 
 | Event Name      | Fires | When                                                        | Event Data |
 | --------------- | ----- | ----------------------------------------------------------- | ---------- |
-| load_queued     | once  | the object is first requested                               |            |
-| load_start      | once  | the browser has started fetching bytes for this object      |            |
-| load_progress   | many  | some amount of data for this object has loaded              |            |
-| load_processing | once  | all data for this object has finished loading and is about to be processed | | 
-| load_processed  | once  | data for this object has finished parsing                   |            |
-| load_complete   | once  | all of this object's children have fired load_complete      |            |
+| asset_load_queued     | once  | the object is first requested                               |            |
+| asset_load_start      | once  | the browser has started fetching bytes for this object      |            |
+| asset_load_progress   | many  | some amount of data for this object has loaded              |            |
+| asset_load_processing | once  | all data for this object has finished loading and is about to be processed | | 
+| asset_load_processed  | once  | data for this object has finished parsing                   |            |
+| asset_load_complete   | once  | all of this object's children have fired load_complete      |            |
 
 
 ## Worker Loader
