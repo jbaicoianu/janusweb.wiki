@@ -24,6 +24,7 @@
 ## 0.9.0 - June 24, 2016
 * Scripting support
 * Support for HTC Vive + Oculus Rift CV1
+* Leap Motion
 * Basic collisions
 
 ## 0.1.0 - April 8, 2016
