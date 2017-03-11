@@ -4,9 +4,9 @@
 ## 1.2.0 - ???
 * AR.js integration
 * Player collisions
-* Holographic display support (Pepper's ghost)
+* Holographic display support
 
-## 1.1.0 - ???
+## 1.1.0 - ??? (estimate May 2017)
 * PBR textures
 * Party mode
 * VOIP upgrade
