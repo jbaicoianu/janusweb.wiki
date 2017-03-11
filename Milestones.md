@@ -3,7 +3,6 @@
 
 ## 1.2.0 - ???
 * AR.js integration
-* Holographic display support (Pepper's ghost)
 
 ## 1.1.0 - ???
 * PBR textures
@@ -11,6 +10,7 @@
 * Seamless portals
 * VOIP upgrade
 * Video sharing
+* Holographic display support (Pepper's ghost)
 * Model formats: FBX. 3DS
 
 ## 1.0.0 - January 28, 2017
