@@ -4,6 +4,7 @@
 ## 1.2.0 - ???
 * AR.js integration
 * Holographic display support (Pepper's ghost)
+
 ## 1.1.0 - ???
 * PBR textures
 * Player collisions
