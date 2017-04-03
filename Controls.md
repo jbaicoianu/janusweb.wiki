@@ -99,7 +99,7 @@ So now we can map the controller names to actions in the proper contexts:
     player: {
       move_forward: 'touchpad_y',
       move_right: 'touchpad_x',
-      activate: 'button0"
+      activate: 'button0'
     }
   }
 }
