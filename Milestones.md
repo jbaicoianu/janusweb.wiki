@@ -33,6 +33,6 @@
 * Chat and VOIP
 * Model formats: DAE, OBJ
 
-## 0.0.1 - January 21, 2015
+## 0.0.1 - January 21, 2016
 * Project begins
 * Support for Oculus Rift DK1 and DK2
