@@ -1,6 +1,6 @@
-The ability to specify a script in your JanusVR room definition is what really brings JanusVR worlds to life.  Implementing support for custom per-room scripts is going to be tough, but should be doable.
+The ability to specify a script in your JanusVR room definition is what really brings JanusVR worlds to life.  JanusWeb now implements the same spec as JanusVR native client, see http://janusvr.com/guide/javascriptbasics/index.html for full details.
 
-The following classes and functions are available to user scripts, and will need to be implemented:
+The following classes and functions are available to user scripts, and are implemented in JanusWeb as well:
 ### Classes ###
 - ```window.janus```
 - ```window.room```
@@ -115,3 +115,5 @@ scriptobjects['player'] = new elation.proxy(player, {
   //lookat_zdir:    ['property', 'properties.lookat_zdir'],
 });
 ```
+
+Note: see [[Scripting Support 2.0]] for details on the experimental new custom element scripting functionality
