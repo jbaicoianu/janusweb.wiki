@@ -65,7 +65,7 @@ What if we have a bunch of images, and we want to lay them out in a circle?  Jan
       <Image id="http://i.imgur.com/dYBH57H.png" />
       <Image id="http://i.imgur.com/2PQlhdB.png" />
       <Image id="http://i.imgur.com/xNEw11S.png" />
-    <CircularLayout>
+    </CircularLayout>
   </Room>
 </FireBoxRoom>
 ```
@@ -76,7 +76,7 @@ Our markup will look like this
 ```xml
 <FireBoxRoom>
   <Assets>
-    <AssetScript src="janus-layout.js" />
+    <AssetScript src="captionedimage.js" />
   </Assets>
   <Room use_local_asset="room1">
     <CaptionedImage image_id="http://i.imgur.com/ff3Wn06.png" caption="WebVR Fireworks Experiment" pos="-2 0 4" />
@@ -86,7 +86,7 @@ Our markup will look like this
 </FireBoxRoom>
 ```
 
-And our javascript looks like this:
+And **_captionedimage.js_** looks like this:
 ```javascript
 room.registerElement('captionedimage', {
   image_id: '',
@@ -103,7 +103,26 @@ room.registerElement('captionedimage', {
 });
 ```
 
-Now how about something more advanced.  Let's say we want to make a slideshow to show off some number of images.  
+Now how about something more advanced.  Let's say we want to make a slideshow to show off some number of images.  We want our slideshow to have fancy bouncy physics animations, and we want the selected image to be large and centered, while the other images fade out to either side.  Clicking on an image will slide the whole set over to make the selected image active.
+
+Our markup looks a lot like the ```<CircularLayout>``` example above, but here we use ```<SlideShow>``` instead:
+```xml
+<FireBoxRoom>
+  <Assets>
+    <AssetScript src="janus-layout.js" />
+  </Assets>
+  <Room use_local_asset="room2">
+    <SlideShow pos="0 1.8 5">
+      <Image id="http://i.imgur.com/ff3Wn06.png" />
+      <Image id="http://i.imgur.com/rtCeOEs.png" />
+      <Image id="http://i.imgur.com/ByExCaO.png" />
+      <Image id="http://i.imgur.com/dYBH57H.png" />
+      <Image id="http://i.imgur.com/2PQlhdB.png" />
+      <Image id="http://i.imgur.com/xNEw11S.png" />
+    </SlideShow>
+  </Room>
+</FireBoxRoom>
+``` 
 
 
 
