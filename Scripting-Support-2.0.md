@@ -30,7 +30,7 @@ Nothing fancy, just a room with a red cube.  But let's say we want something to 
   </Assets>
   <Room use_local_asset="room1">
     <Object js_id="mycube" id="cube" col="1 0 0" pos="0 0 5" />
-    <PushButton pos="0 0 4" onactivate="room.objects['mycube'].col = V(0,1,0)" />
+    <PushButton pos="0 0 4" onbuttonpush="room.objects['mycube'].col = V(0,1,0)" />
   </Room>
 </FireBoxRoom>
 ```
@@ -44,8 +44,8 @@ What if we want each push of the button to toggle between red and green?  No pro
   <Room use_local_asset="room1">
     <Object js_id="mycube" id="cube" col="1 0 0" pos="0 0 5" />
     <ToggleButton pos="0 0 4" 
-                  onactivate="room.objects['mycube'].col = 'forestgreen'" 
-                  ondeactivate="room.objects['mycube'].col = 'maroon'" 
+                  onbuttonpush="room.objects['mycube'].col = 'forestgreen'" 
+                  onbuttonrelease="room.objects['mycube'].col = 'maroon'" 
                   />
   </Room>
 </FireBoxRoom>
