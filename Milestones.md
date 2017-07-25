@@ -1,18 +1,31 @@
 ## 2.0.0 - ???
 * New HTML5 mark-up
 
-## 1.2.0 - ???
+# 1.3.0 - ???
 * AR.js integration
-* Player collisions
 * Holographic display support
 
-## 1.1.0 - ??? (estimate May 2017)
+## 1.2.0 - ??? (estimate September 2017)
+* Improved UI
+* Player collisions
 * PBR textures
 * Party mode
 * VOIP upgrade
 * Seamless portals
-* Video sharing
-* Model formats: FBX. 3DS
+* Video sharing/streaming
+
+## 1.1.0 - July ??, 2017
+* Simple edit mode (drag and drop, object manipulation, etc)
+* Custom Elements for users to build extensible interactive components
+* User-configurable/persistent username and avatar drag-and-drop
+* Interactive websurfaces
+* Livestreams via m3u8 URLs (must be on HTTPS)
+* Autoplay video on mobile
+* gain parameter for ```<video>```
+* Multi-server support
+* Exprtimental dynamic shadow support via shadows="true" parameter
+* Particle emitter_pos parameter
+* Added model formats: FBX
 
 ## 1.0.0 - January 28, 2017
 * Support for mobile (2d, Cardboard, GearVR, Daydream, etc)
