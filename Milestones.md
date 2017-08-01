@@ -8,7 +8,6 @@
 ## 1.2.0 - ??? (estimate September 2017)
 * Improved UI
 * Player collisions
-* PBR textures
 * Party mode
 * VOIP upgrade
 * Seamless portals
@@ -23,8 +22,10 @@
 * Autoplay video on mobile
 * gain parameter for ```<video>```
 * Multi-server support
-* Exprtimental dynamic shadow support via shadows="true" parameter
-* Particle emitter_pos parameter
+* Experimental dynamic shadow support via shadows="true" parameter
+* Experimental PBR texture support
+* Support for envmap_id and lmap_id ob <Object>
+* <Particle> emitter_pos parameter
 * Added model formats: FBX
 
 ## 1.0.0 - January 28, 2017
