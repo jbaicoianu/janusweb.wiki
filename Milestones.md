@@ -1,11 +1,11 @@
-## 2.0.0 - ???
+## 2.0 - ???
 * New HTML5 mark-up
 
-# 1.3.0 - ???
+# 1.3 - ???
 * AR.js integration
 * Holographic display support
 
-## 1.2.0 - ??? (estimate September 2017)
+## 1.2 - ??? (estimate September 2017)
 * Improved UI
 * Player collisions
 * Party mode
@@ -13,7 +13,7 @@
 * Seamless portals
 * Video sharing/streaming
 
-## 1.1.0 - August 1, 2017
+## 1.1 - August 1, 2017
 * Simple edit mode (drag and drop, object manipulation, etc)
 * Custom Elements for users to build extensible interactive components
 * User-configurable/persistent username and avatar drag-and-drop
@@ -28,20 +28,20 @@
 * <Particle> emitter_pos parameter
 * Added model formats: FBX
 
-## 1.0.0 - January 28, 2017
+## 1.0 - January 28, 2017
 * Support for mobile (2d, Cardboard, GearVR, Daydream, etc)
 * Model formats: glTF, VRML
 * Ghosts
 * Improved cursor/gaze interaction
 * Social sharing / screenshot / 360 screenshot functionality
 
-## 0.9.0 - June 24, 2016
+## 0.9 - June 24, 2016
 * Scripting support
 * Support for HTC Vive + Oculus Rift CV1
 * Leap Motion
 * Basic collisions
 
-## 0.1.0 - April 8, 2016
+## 0.1 - April 8, 2016
 * Initial release
 * Multiplayer support
 * Chat and VOIP
