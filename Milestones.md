@@ -1,7 +1,7 @@
-## 2.0 - ???
+## 2.0 - ??? (estimate 2018)
 * New HTML5 mark-up
 
-## 1.3 - ???
+## 1.3 - ??? (estimate December 2017)
 * AR.js integration
 * Holographic display support
 
