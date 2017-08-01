@@ -13,7 +13,7 @@
 * Seamless portals
 * Video sharing/streaming
 
-## 1.1.0 - July ??, 2017
+## 1.1.0 - August 1, 2017
 * Simple edit mode (drag and drop, object manipulation, etc)
 * Custom Elements for users to build extensible interactive components
 * User-configurable/persistent username and avatar drag-and-drop
