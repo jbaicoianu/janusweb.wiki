@@ -1,3 +1,6 @@
+## 1.1.14
+- Fixed errors with ghost objects
+
 ## 1.1.13
 - Fixed error while starting portal objects
 
