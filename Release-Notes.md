@@ -1,3 +1,12 @@
+## 1.1.13
+- Fixed error while starting portal objects
+
+## 1.1.12
+- Fix for child objects not initializing properly
+- Fixed double click event bug
+- Fixed websurface accidentally re-stealing focus after clicking out
+- Rotation fixes
+
 ## 1.1.11
 - Added experimental teleporter (click-and-hold, move to aim, release to jump)
 - tex/tex0 fixes
