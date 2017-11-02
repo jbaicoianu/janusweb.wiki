@@ -1,0 +1,53 @@
+JanusWeb supports several underlying means of collision detection.  Full per-triangle mesh collision detection will be supported in the next release, but even when it is supported, it's not always the most ideal for performance, and it is sometimes desirable to define the collisions for your world in terms of simple primitives.  One way to do this is by defining a collision mesh in Blender, and assigning materials with special names to denote the various primitive types.
+
+ * _collider-sphere
+ * _collider-box
+ * _collider-cylinder
+
+Let's walk through the process of building a collision mesh for a simple room.  Keep in mind, we're looking to roughly block things out here and define an area which constrains the player within the world we've built.  It doesn't have to be an exact match with the visual world - you can decide for yourself how detailed you want certain parts to be.
+
+Here's the world we're working with.  Nice and simple.  We want to keep the player on the island, within the bounds of the fence.
+![](https://i.imgur.com/gb56zaO.png)
+
+For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene
+![](https://i.imgur.com/Ye6HCos.png)
+
+Let's set up the material first.  Add a new material slot in the Material Properties panel, and name it "_collider-cylinder".  Set its diffuse color to some value you like - I picked yellow.  Give it an opacity too - 0.5 looks good to me.  Set the viewport color and opacity to the same values.
+![](https://i.imgur.com/RTKWp4E.png)
+
+Now go into the Object Properties panel, and check the "Transparency" checkbox.  This will make it easier to line our colliders up with the visual world.
+![](https://i.imgur.com/VErZnHI.png)
+
+Now scale the cylinder to roughly fit the island.  Give it some thickness - again, it doesn't need to be exact!
+![](https://i.imgur.com/sOdnrMT.png)
+
+Let's block out some of the other objects now.  We'll start with the stage.  Add a cube to the scene
+![](https://i.imgur.com/99tcw5c.png))
+
+Same material setup as we did for cylinder.  This time we'll call it "_collider-box", and we'll give it a slightly different color, just so we can tell them apart.
+![](https://i.imgur.com/P3ksROc.png)
+
+Again we scale, translate, and rotate until it fits roughly around the object.  Object-relative axis-constrained manipulations are very useful here, double-tap the axis key (x, y, z) after choosing your manipulation tool (g, s, r)
+![](https://i.imgur.com/oe0NBG4.png)
+
+Now we can start to block out the rest of the world.  Duplicate this object, and repeat the process to fit it to the rest of the scenery.
+![](https://i.imgur.com/jlUX67o.png)
+
+For these boulders and trees, let's use spheres.  Add a sphere to the object - doesn't really matter if you choose IcoSphere or UV Sphere.
+![](https://i.imgur.com/tnFCf1J.png)
+
+Same material setup as before, this time named "_collider-sphere".  We choose orange here.
+![](https://i.imgur.com/f6fMiFQ.png)
+
+Clone and scale some more
+![](https://i.imgur.com/K8kTGgJ.png)
+
+We'll add in a few more cylinders for the trees.  At this point we also changed cylinder colliders to be a tan color, just to set them apart.
+![](https://i.imgur.com/bGVADS7.png)
+
+Same thing on the other side.
+![](https://i.imgur.com/d5A1BS3.png)
+
+And we're done!  When you get the hang of it, this whole process takes about 10 minutes.
+![](https://i.imgur.com/fVEzcsH.png)
+
