@@ -9,7 +9,7 @@ Let's walk through the process of building a collision mesh for a simple room.  
 Here's the world we're working with.  Nice and simple.  We want to keep the player on the island, within the bounds of the fence.
 ![](https://i.imgur.com/gb56zaO.png)
 
-For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene
+For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene.  (NOTE - It helps to do this on a different layer from your main scene, this makes it easier to separate out your visual and collision scenes later.  We'll work with both layers visible.)
 ![](https://i.imgur.com/Ye6HCos.png)
 
 Let's set up the material first.  Add a new material slot in the Material Properties panel, and name it "_collider-cylinder".  Set its diffuse color to some value you like - I picked yellow.  Give it an opacity too - 0.5 looks good to me.  Set the viewport color and opacity to the same values.
@@ -51,3 +51,13 @@ Same thing on the other side.
 And we're done!  When you get the hang of it, this whole process takes about 10 minutes.
 ![](https://i.imgur.com/fVEzcsH.png)
 
+A quick render of the collision mesh without the visible scene lets us double check things.  There are a few spots where maybe the player could squeeze through, but I think this looks good enough.
+![](https://i.imgur.com/a1gTo3l.jpg)
+
+The final step is to export the mesh.  OBJ works fine here.  Select all the objects on your collision layer, and go to File -> Export -> Wavefront (.obj)
+![](https://i.imgur.com/D0GaP2N.png)
+
+Give it a name, and make sure "Selection Only" is checked.
+![](https://i.imgur.com/LP4FLnp.png)
+
+You're done!  Now you can add this to your room as an ```<AssetObject id="..." src="..." />```, and refer to it using ```<Object collision_id="..." />```
