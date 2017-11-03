@@ -66,7 +66,7 @@ We'll add in a few more cylinders for the trees.  At this point we also changed 
 Same thing on the other side.
 ![](https://i.imgur.com/d5A1BS3.png)
 
-And we're done!  When you get the hang of it, this whole process takes about 10 minutes.
+And we're done!  When you get the hang of it, this whole process takes about 15 minutes.
 ![](https://i.imgur.com/fVEzcsH.png)
 
 A quick render of the collision mesh without the visible scene lets us double check things.  There are a few spots where maybe the player could squeeze through, but I think this looks good enough.
