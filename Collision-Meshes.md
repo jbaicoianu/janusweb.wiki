@@ -27,10 +27,10 @@ The steps we will perform are:
 Here's the world we're working with.  Nice and simple.  We want to keep the player on the island, within the bounds of the fence.
 ![](https://i.imgur.com/gb56zaO.png)
 
-For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene.  (NOTE - It helps to do this on a different layer from your main scene, this makes it easier to separate out your visual and collision scenes later.  We'll work with both layers visible.  ``alt+1 shift+1```)
+For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene.  (NOTE - It helps to do this on a different layer from your main scene, this makes it easier to separate out your visual and collision scenes later.  We'll work with both layers visible so we can line the two layers up with each other, by pressing  ```alt+1 shift+1```)
 ![](https://i.imgur.com/Ye6HCos.png)
 
-Let's set up the material first.  Add a new material slot in the Material Properties panel, and name it "_collider-cylinder".  Set its diffuse color to some value you like - I picked yellow.  Give it an opacity too - 0.5 looks good to me.  Set the viewport color and opacity to the same values.
+Let's set up the material first.  Make sure we're using Blender Render, and not Cycles Render.  Add a new material slot in the Material Properties panel, and name it "_collider-cylinder".  Set its diffuse color to some value you like - I picked yellow.  Give it an opacity too - 0.5 looks good to me.
 ![](https://i.imgur.com/RTKWp4E.png)
 
 Now go into the Object Properties panel, and check the "Transparency" checkbox.  This will make it easier to line our colliders up with the visual world.
