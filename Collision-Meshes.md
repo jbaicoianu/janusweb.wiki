@@ -22,7 +22,7 @@ Now scale the cylinder to roughly fit the island.  Give it some thickness - agai
 ![](https://i.imgur.com/sOdnrMT.png)
 
 Let's block out some of the other objects now.  We'll start with the stage.  Add a cube to the scene
-![](https://i.imgur.com/99tcw5c.png))
+![](https://i.imgur.com/99tcw5c.png)
 
 Same material setup as we did for cylinder.  This time we'll call it "_collider-box", and we'll give it a slightly different color, just so we can tell them apart.
 ![](https://i.imgur.com/P3ksROc.png)
