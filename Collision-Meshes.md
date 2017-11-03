@@ -13,6 +13,7 @@ If you need a refresher, the following articles could be useful:
  * [Basic Transformations](https://docs.blender.org/manual/en/dev/editors/3dview/object/editing/transform/basics.html)
  * [Axis Locking](https://docs.blender.org/manual/en/dev/editors/3dview/object/editing/transform/control/precision/axis_locking.html)
  * [Assigning a Material](https://docs.blender.org/manual/en/dev/render/blender_render/materials/assigning_a_material.html)
+ * [Layers](https://docs.blender.org/manual/en/dev/editors/3dview/object/properties/relations/layers.html?highlight=layers#viewing-layers)
 
 The steps we will perform are:
 
