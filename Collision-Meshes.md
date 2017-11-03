@@ -33,7 +33,7 @@ Again we scale, translate, and rotate until it fits roughly around the object.  
 Now we can start to block out the rest of the world.  Duplicate this object, and repeat the process to fit it to the rest of the scenery.
 ![](https://i.imgur.com/jlUX67o.png)
 
-For these boulders and trees, let's use spheres.  Add a sphere to the object - doesn't really matter if you choose IcoSphere or UV Sphere.
+For these boulders and trees, let's use spheres.  Add a sphere to the scene - doesn't really matter if you choose IcoSphere or UV Sphere.
 ![](https://i.imgur.com/tnFCf1J.png)
 
 Same material setup as before, this time named "_collider-sphere".  We choose orange here.
