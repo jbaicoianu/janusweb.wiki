@@ -17,7 +17,7 @@ This article will cover the process of building this mesh for an existing world.
 Here's the world we're working with.  Nice and simple.  We want to keep the player on the island, within the bounds of the fence.
 ![](https://i.imgur.com/gb56zaO.png)
 
-For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene.  (NOTE - It helps to do this on a different layer from your main scene, this makes it easier to separate out your visual and collision scenes later.  We'll work with both layers visible.)
+For this world, let's start with a cylinder for the ground.  Add a cylinder mesh to your scene.  (NOTE - It helps to do this on a different layer from your main scene, this makes it easier to separate out your visual and collision scenes later.  We'll work with both layers visible.  ``alt+1 shift+1```)
 ![](https://i.imgur.com/Ye6HCos.png)
 
 Let's set up the material first.  Add a new material slot in the Material Properties panel, and name it "_collider-cylinder".  Set its diffuse color to some value you like - I picked yellow.  Give it an opacity too - 0.5 looks good to me.  Set the viewport color and opacity to the same values.
