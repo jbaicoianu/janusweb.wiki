@@ -6,6 +6,14 @@ JanusWeb supports several underlying means of collision detection.  Full per-tri
 
 Let's walk through the process of building a collision mesh for a simple room.  Keep in mind, we're looking to roughly block things out here and define an area which constrains the player within the world we've built.  It doesn't have to be an exact match with the visual world - you can decide for yourself how detailed you want certain parts to be.
 
+This article will cover the process of building this mesh for an existing world.  It assumes some basic familiarity with Blender, specifically knowing how to translate, scale, and rotate objects, and how to edit basic material properties.  The steps we will perform are:
+
+ * Add collider meshes to the scene
+ * Assign collider materials
+ * Block out our scene with these collider meshes
+ * Export collider mesh
+ * Reference this collider mesh in our Janus room markup
+
 Here's the world we're working with.  Nice and simple.  We want to keep the player on the island, within the bounds of the fence.
 ![](https://i.imgur.com/gb56zaO.png)
 
