@@ -5,14 +5,17 @@ Everything in Elation is a "component".  Each of these components perform some s
 
 Here's a list of build-in components that Elation's UI library offers:
 
-|                |                 |                     |                  | | | |
-|----------------|-----------------|---------------------|------------------|--|--|--|
- | ui.accordion   | ui.checklist   | ui.iframe       | ui.label            | ui.panel       | ui.spinner       | ui.togglepanel |
- | ui.base        | ui.colorpicker | ui.image        | ui.list             | ui.progressbar | ui.tabbedcontent | ui.toolbox     |
- | ui.breadcrumbs | ui.combobox    | ui.indicator    | ui.listtest         | ui.radial      | ui.tabs          | ui.treeview    |
- | ui.buttonbar   | ui.content     | ui.infinilist   | ui.loader           | ui.scrollable  | ui.textarea      | ui.window      |
- | ui.button      | ui.contextmenu | ui.input        | ui.loadingindicator | ui.select      | ui.togglebutton  |                |
- | ui.checkbox    | ui.grid        | ui.keyvaluelist | ui.pagination       | ui.slider      | ui.toggle        |                |
+ |                |                |                     |                  |                 |
+ |----------------|----------------|---------------------|------------------|-----------------|
+ | ui.accordion   | ui.combobox    | ui.input            | ui.panel         | ui.tabs         |
+ | ui.base        | ui.content     | ui.keyvaluelist     | ui.progressbar   | ui.textarea     |
+ | ui.breadcrumbs | ui.contextmenu | ui.label            | ui.radial        | ui.togglebutton |
+ | ui.buttonbar   | ui.grid        | ui.list             | ui.scrollable    | ui.toggle       |
+ | ui.button      | ui.iframe      | ui.listtest         | ui.select        | ui.togglepanel  |
+ | ui.checkbox    | ui.image       | ui.loader           | ui.slider        | ui.toolbox      |
+ | ui.checklist   | ui.indicator   | ui.loadingindicator | ui.spinner       | ui.treeview     |
+ | ui.colorpicker | ui.infinilist  | ui.pagination       | ui.tabbedcontent | ui.window       |
+
 
 We can use any of these components in our designs, and we can also extend them to add custom functionality if the included components don't fill all of our needs.
 
