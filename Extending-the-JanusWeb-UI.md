@@ -3,47 +3,16 @@ As part of our efforts to improve the JanusWeb UI, now would be a good time to e
 ## Components
 Everything in Elation is a "component".  Each of these components perform some specific function, can be controlled programatically via each component's API, and fires events to notify scripts of their status.  Components range from simple elements like ```ui.button``` and ```ui.input```, up to more complex application-specific components like ```janusweb.urlbar```, or ```engine.client```.  Components can inherit from other components, and they can also be composed of other components - for instance, ```janusweb.navigation``` might be made out of two ```ui.buttons``` and a ```janusweb.urlbar``` (which extends ```ui.input```, and can be used to add more advanced functionality like autocomplete, bookmarking, etc).
 
-Here's a list of build-in components that Elation's UI component offers:
- * ui.accordion
- * ui.base
- * ui.breadcrumbs
- * ui.buttonbar
- * ui.button
- * ui.checkbox
- * ui.checklist
- * ui.colorpicker
- * ui.combobox
- * ui.content
- * ui.contextmenu
- * ui.grid
- * ui.iframe
- * ui.image
- * ui.indicator
- * ui.infinilist
- * ui.input
- * ui.keyvaluelist
- * ui.label
- * ui.list
- * ui.listtest
- * ui.loader
- * ui.loadingindicator
- * ui.pagination
- * ui.panel
- * ui.progressbar
- * ui.radial
- * ui.scrollable
- * ui.select
- * ui.slider
- * ui.spinner
- * ui.tabbedcontent
- * ui.tabs
- * ui.textarea
- * ui.togglebutton
- * ui.toggle
- * ui.togglepanel
- * ui.toolbox
- * ui.treeview
- * ui.window
+Here's a list of build-in components that Elation's UI library offers:
+
+|                |                 |                     |                  | | | |
+|----------------|-----------------|---------------------|------------------|--|--|--|
+ | ui.accordion   | ui.checklist   | ui.iframe       | ui.label            | ui.panel       | ui.spinner       | ui.togglepanel |
+ | ui.base        | ui.colorpicker | ui.image        | ui.list             | ui.progressbar | ui.tabbedcontent | ui.toolbox     |
+ | ui.breadcrumbs | ui.combobox    | ui.indicator    | ui.listtest         | ui.radial      | ui.tabs          | ui.treeview    |
+ | ui.buttonbar   | ui.content     | ui.infinilist   | ui.loader           | ui.scrollable  | ui.textarea      | ui.window      |
+ | ui.button      | ui.contextmenu | ui.input        | ui.loadingindicator | ui.select      | ui.togglebutton  |                |
+ | ui.checkbox    | ui.grid        | ui.keyvaluelist | ui.pagination       | ui.slider      | ui.toggle        |                |
 
 We can use any of these components in our designs, and we can also extend them to add custom functionality if the included components don't fill all of our needs.
 
