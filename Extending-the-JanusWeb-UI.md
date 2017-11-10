@@ -1,10 +1,58 @@
-As part of our efforts to improve the JanusWeb UI, now would be a good time to explain how the underlying UI system works.  JanusWeb is built on top of the Elation library, which provides a powerful component-based UI library which can be extended to build interactive elements.  Each of these elements perform some specific function, can be controlled programatically via each component's API, and fires events to notify scripts of their status.  Components range from simple elements like ui.button and ui.input, up to more complex application-specific components like janusweb.urlbar.  Components can inherit from other components, and they can also be composed of other components - for instance, janusweb.navigation might have two ui.buttons, and a janusweb.urlbar (which extends ui.input, and can be used to add more advanced functionality like autocomplete, bookmarking, etc).
+As part of our efforts to improve the JanusWeb UI, now would be a good time to explain how the underlying UI system works.  JanusWeb is built on top of the Elation library, which provides a powerful component-based UI library which can be extended to build interactive elements.  
 
-The first step when adding or changing UI elements is to look at the whole picture and decide what elements are going to be needed as part of this design.  We start off with some simple sketches - we divide the screen up into areas where related functionality can be grouped together.  In this case, we want to have some navigation and notification functionality in the top left corner, some buttons for toggling simple actions (fullscreen, WebVR, etc) down at the bottom, and then on the right we want to have a set of pull-out panels for things like configuration, chat, edit mode tools, or other extensible functionalities.  For the purposes of this article, we'll focus on the navigation and notification section.
+## Components
+Everything in Elation is a "component".  Each of these components perform some specific function, can be controlled programatically via each component's API, and fires events to notify scripts of their status.  Components range from simple elements like ```ui.button``` and ```ui.input```, up to more complex application-specific components like ```janusweb.urlbar```, or ```engine.client```.  Components can inherit from other components, and they can also be composed of other components - for instance, ```janusweb.navigation``` might be made out of two ```ui.buttons``` and a ```janusweb.urlbar``` (which extends ```ui.input```, and can be used to add more advanced functionality like autocomplete, bookmarking, etc).
+
+Here's a list of build-in components that Elation's UI component offers:
+ * ui.accordion
+ * ui.base
+ * ui.breadcrumbs
+ * ui.buttonbar
+ * ui.button
+ * ui.checkbox
+ * ui.checklist
+ * ui.colorpicker
+ * ui.combobox
+ * ui.content
+ * ui.contextmenu
+ * ui.grid
+ * ui.iframe
+ * ui.image
+ * ui.indicator
+ * ui.infinilist
+ * ui.input
+ * ui.keyvaluelist
+ * ui.label
+ * ui.list
+ * ui.listtest
+ * ui.loader
+ * ui.loadingindicator
+ * ui.pagination
+ * ui.panel
+ * ui.progressbar
+ * ui.radial
+ * ui.scrollable
+ * ui.select
+ * ui.slider
+ * ui.spinner
+ * ui.tabbedcontent
+ * ui.tabs
+ * ui.textarea
+ * ui.togglebutton
+ * ui.toggle
+ * ui.togglepanel
+ * ui.toolbox
+ * ui.treeview
+ * ui.window
+
+We can use any of these components in our designs, and we can also extend them to add custom functionality if the included components don't fill all of our needs.
+
+## Getting Started: Design
+The first step when adding or changing UI elements is to look at the whole design and decide what elements are going to be needed to build it.  We start off with some simple sketches - we divide the screen up into areas where related functionality can be grouped together.  In this case, we want to have some navigation and notification functionality in the top left corner, some buttons for toggling simple actions (fullscreen, WebVR, sound, etc) down at the bottom, and then on the right we want to have a set of pull-out panels for more advanced tools - things like configuration, chat, edit mode tools, or other extensible functionalities.  For the purposes of this article, we'll focus on the navigation and notification section.
 
 Let's take a closer look at this section.  We've got three main components here:
  * A nav bar which shows the title of the current page.  When focused, this should show the URL, and allow the user to change or input new URLs
- * A logo which also serves as a page load indicator.  This logo will be animated in various different ways to indicate the status of the page as it loads.  For instance, when the connection to the server is being established, maybe the logo pulses slowly.  Once we start receiving data, we pulse more quickly, and the background starts to fill up with another color to indicate load progress.  Once the page load completes, the logo stops animating, and the background is green.  If any errors occur, the background turns yellow or red.
+ * A logo which also serves as a page load indicator.  This logo will be animated in various different ways to indicate the status of the page as it loads.  For instance, when the connection to the server is being established, maybe the logo pulses slowly.  Once we start receiving data, we stop pulsing, and the background starts to fill up with another color to indicate load progress.  Once the page load completes, the logo stops animating, and the background is green.  If any errors occur, the background turns yellow or red.
  * A notification section which displays recent notifications to the user.  Notifications should pop in at the end of the list, show for some number of seconds, and then disappear.  It should be possible to scroll back through previous notifications.
 
 Pretty straightforward, but each of these is going to require its own custom component.  Perfect!  Let's start with the page load indicator.  Given a reference to the active room, we can attach event listeners to get info about the status as the room loads.  The room object is itself a component, which will emit the following events while loading:
