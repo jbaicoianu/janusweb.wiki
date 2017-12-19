@@ -9,8 +9,6 @@ The UI is defined in JSON files which specify a number of sections which control
  * templates - HTML templates which can be use by this component
  * css
  * scripts
- * apps
-
 
 
 
@@ -18,6 +16,14 @@ The UI is defined in JSON files which specify a number of sections which control
 default.json:
 ```json
 {
+  "includes": [
+    "./apps/navigation/navigation.json",
+    "./apps/chat/chat.json",
+    "./apps/inventory/inventory.json",
+    "./apps/avatar/avatar.json",
+    "./apps/notifications/notifications.json",
+    "./apps/settings/settings.json"
+  ],
   "templates": {
     "janusweb.ui": "./default.html"
   },
@@ -25,15 +31,7 @@ default.json:
     "./themes/default.css"
   ],
   "scripts": [
-  ],
-  "apps": {
-    "navigation":   "./apps/navigation/navigation.json",
-    "chat":         "./apps/chat/chat.json",
-    "inventory":    "./apps/inventory/inventory.json",
-    "avatar":       "./apps/avatar/avatar.json",
-    "notifications":"./apps/notifications/notifications.json",
-    "settings":     "./apps/settings/settings.json"
-  }
+  ]
 }
 ```
 
