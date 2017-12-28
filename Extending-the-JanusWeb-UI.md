@@ -5,16 +5,16 @@ Everything in Elation is a "component".  Each of these components perform some s
 
 Here's a list of build-in components that Elation's UI library offers:
 
- |                |                |                     |                  |                 |
- |----------------|----------------|---------------------|------------------|-----------------|
- | ui-accordion   | ui-combobox    | ui-input            | ui-panel         | ui-tabs         |
- | ui-base        | ui-content     | ui-keyvaluelist     | ui-progressbar   | ui-textarea     |
- | ui-breadcrumbs | ui-contextmenu | ui-label            | ui-radial        | ui-togglebutton |
- | ui-buttonbar   | ui-grid        | ui-list             | ui-scrollable    | ui-toggle       |
- | ui-button      | ui-iframe      | ui-listtest         | ui-select        | ui-togglepanel  |
- | ui-checkbox    | ui-image       | ui-loader           | ui-slider        | ui-toolbox      |
- | ui-checklist   | ui-indicator   | ui-loadingindicator | ui-spinner       | ui-treeview     |
- | ui-colorpicker | ui-infinilist  | ui-pagination       | ui-tabbedcontent | ui-window       |
+ |                        |                        |                             |                          |                         |
+ |------------------------|------------------------|-----------------------------|--------------------------|-------------------------|
+ | ```<ui-accordion>```   | ```<ui-combobox>```    | ```<ui-input>```            | ```<ui-panel>```         | ```<ui-tabs>```         |
+ | ```<ui-base>```        | ```<ui-content>```     | ```<ui-keyvaluelist>```     | ```<ui-progressbar>```   | ```<ui-textarea>```     |
+ | ```<ui-breadcrumbs>``` | ```<ui-contextmenu>``` | ```<ui-label>```            | ```<ui-radial>```        | ```<ui-togglebutton>``` |
+ | ```<ui-buttonbar>```   | ```<ui-grid>```        | ```<ui-list>```             | ```<ui-scrollable>```    | ```<ui-toggle>```       |
+ | ```<ui-button>```      | ```<ui-iframe>```      | ```<ui-listtest>```         | ```<ui-select>```        | ```<ui-togglepanel>```  |
+ | ```<ui-checkbox>```    | ```<ui-image>```       | ```<ui-loader>```           | ```<ui-slider>```        | ```<ui-toolbox>```      |
+ | ```<ui-checklist>```   | ```<ui-indicator>```   | ```<ui-loadingindicator>``` | ```<ui-spinner>```       | ```<ui-treeview>```     |
+ | ```<ui-colorpicker>``` | ```<ui-infinilist>```  | ```<ui-pagination>```       | ```<ui-tabbedcontent>``` | ```<ui-window>```       |
 
 And here's a list of components JanusWeb provides by default:
 
