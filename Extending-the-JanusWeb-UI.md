@@ -18,12 +18,12 @@ Here's a list of build-in components that Elation's UI library offers:
 
 And here's a list of components JanusWeb provides by default:
 
- |                         |                           |                          |                      |
- |-------------------------|---------------------------|--------------------------|----------------------|
- | janus-ui-navigation     | janus-ui-urlbar           | janus-ui-notifications   | janus-ui-inventory   |
- | janus-ui-virtualgamepad | janus-dialogs-settings    | janus-dialogs-share      | janus-dialogs-avatar |
- | janus-dialogs-chat      | janus-buttons-displaymode | janus-buttons-fullscreen | janus-buttons-share  |
- | janus-buttons-settings  | janus-buttons-sound       |                          |                      |
+ |                                 |                                   |                                   |                                  |
+ |---------------------------------|-----------------------------------|-----------------------------------|----------------------------------|
+ | ```<janus-ui-navigation>```     | ```<janus-ui-urlbar>```           | ```<janus-ui-notifications>```    | ```<janus-ui-inventory>```       |
+ | ```<janus-ui-virtualgamepad>``` | ```<janus-dialogs-settings>```    | ```<janus-dialogs-share>```       | ```<janus-dialogs-avatar>```     |
+ | ```<janus-dialogs-chat>```      | ```<janus-dialog-bugreport>```    | ```<janus-buttons-displaymode>``` | ```<janus-buttons-fullscreen>``` | 
+ | ```<janus-buttons-share>```     | ```<janus-buttons-settings>```    | ```<janus-buttons-sound>```       | ```<janus-buttons-bugreport>```  |                     
 
 
 
