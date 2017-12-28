@@ -20,10 +20,11 @@ And here's a list of components JanusWeb provides by default:
 
  |                                 |                                   |                                   |                                  |
  |---------------------------------|-----------------------------------|-----------------------------------|----------------------------------|
- | ```<janus-ui-navigation>```     | ```<janus-ui-urlbar>```           | ```<janus-ui-notifications>```    | ```<janus-ui-inventory>```       |
- | ```<janus-ui-virtualgamepad>``` | ```<janus-dialogs-settings>```    | ```<janus-dialogs-share>```       | ```<janus-dialogs-avatar>```     |
- | ```<janus-dialogs-chat>```      | ```<janus-dialog-bugreport>```    | ```<janus-buttons-displaymode>``` | ```<janus-buttons-fullscreen>``` | 
- | ```<janus-buttons-share>```     | ```<janus-buttons-settings>```    | ```<janus-buttons-sound>```       | ```<janus-buttons-bugreport>```  |                     
+ | ```<janus-ui-navigation>```     | ```<janus-ui-urlbar>```           | ```<janus-ui-notifications>```    | ```<janus-ui-inventory>```          |
+ | ```<janus-ui-virtualgamepad>``` | ```<janus-dialog-settings>```     | ```<janus-dialog-share>```        | ```<janus-dialog-avatar>```      |
+ | ```<janus-dialog-chat>```       | ```<janus-dialog-bugreport>```    | ```<janus-dialog-source>```       | ```<janus-button-displaymode>``` |
+ | ```<janus-button-fullscreen>``` | ```<janus-button-share>```        | ```<janus-button-settings>```     | ```<janus-button-sound>```       |
+ | ```<janus-buttons-bugreport>``` |                     
 
 
 
