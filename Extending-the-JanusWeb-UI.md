@@ -1,20 +1,30 @@
 As part of our efforts to improve the JanusWeb UI, now would be a good time to explain how the underlying UI system works.  JanusWeb is built on top of the Elation library, which provides a powerful component-based UI library which can be extended to build interactive elements.  
 
 ## Components
-Everything in Elation is a "component".  Each of these components perform some specific function, can be controlled programatically via each component's API, and fires events to notify scripts of their status.  Components range from simple elements like ```ui.button``` and ```ui.input```, up to more complex application-specific components like ```janusweb.urlbar```, or ```engine.client```.  Components can inherit from other components, and they can also be composed of other components - for instance, ```janusweb.navigation``` might be made out of two ```ui.buttons``` and a ```janusweb.urlbar``` (which extends ```ui.input```, and can be used to add more advanced functionality like autocomplete, bookmarking, etc).
+Everything in Elation is a "component".  Each of these components perform some specific function.  Components can be controlled programatically via their API, and fires events to notify other parts of the script when their status changes.  Components range from simple elements like ```ui.button``` and ```ui.input```, up to more complex application-specific components like ```janusweb.urlbar```, or ```engine.client```.  Components can inherit from other components, and they can also be composed of other components - for instance, ```janusweb.navigation``` might extend ```ui.panel```, and contain two ```ui.buttons``` and a ```janusweb.urlbar``` (which extends ```ui.input```, and can be used to add more advanced functionality like autocomplete, bookmarking, etc).
 
 Here's a list of build-in components that Elation's UI library offers:
 
  |                |                |                     |                  |                 |
  |----------------|----------------|---------------------|------------------|-----------------|
- | ui.accordion   | ui.combobox    | ui.input            | ui.panel         | ui.tabs         |
- | ui.base        | ui.content     | ui.keyvaluelist     | ui.progressbar   | ui.textarea     |
- | ui.breadcrumbs | ui.contextmenu | ui.label            | ui.radial        | ui.togglebutton |
- | ui.buttonbar   | ui.grid        | ui.list             | ui.scrollable    | ui.toggle       |
- | ui.button      | ui.iframe      | ui.listtest         | ui.select        | ui.togglepanel  |
- | ui.checkbox    | ui.image       | ui.loader           | ui.slider        | ui.toolbox      |
- | ui.checklist   | ui.indicator   | ui.loadingindicator | ui.spinner       | ui.treeview     |
- | ui.colorpicker | ui.infinilist  | ui.pagination       | ui.tabbedcontent | ui.window       |
+ | ui-accordion   | ui-combobox    | ui-input            | ui-panel         | ui-tabs         |
+ | ui-base        | ui-content     | ui-keyvaluelist     | ui-progressbar   | ui-textarea     |
+ | ui-breadcrumbs | ui-contextmenu | ui-label            | ui-radial        | ui-togglebutton |
+ | ui-buttonbar   | ui-grid        | ui-list             | ui-scrollable    | ui-toggle       |
+ | ui-button      | ui-iframe      | ui-listtest         | ui-select        | ui-togglepanel  |
+ | ui-checkbox    | ui-image       | ui-loader           | ui-slider        | ui-toolbox      |
+ | ui-checklist   | ui-indicator   | ui-loadingindicator | ui-spinner       | ui-treeview     |
+ | ui-colorpicker | ui-infinilist  | ui-pagination       | ui-tabbedcontent | ui-window       |
+
+And here's a list of components JanusWeb provides by default:
+
+ |                         |                           |                          |                      |
+ |-------------------------|---------------------------|--------------------------|----------------------|
+ | janus-ui-navigation     | janus-ui-urlbar           | janus-ui-notifications   | janus-ui-inventory   |
+ | janus-ui-virtualgamepad | janus-dialogs-settings    | janus-dialogs-share      | janus-dialogs-avatar |
+ | janus-dialogs-chat      | janus-buttons-displaymode | janus-buttons-fullscreen | janus-buttons-share  |
+ | janus-buttons-settings  | janus-buttons-sound       |                          |                      |
+
 
 
 We can use any of these components in our designs, and we can also extend them to add custom functionality if the included components don't fill all of our needs.
