@@ -5,7 +5,7 @@ The upcoming (Jan 2018) JanusWeb release includes a brand new UI system which ca
 
 ## Concepts
 The UI is defined in JSON files which specify a number of sections which control dependency loading:
- * includes - pull in other UI configs before processing our own
+ * includes - pull in other UI configs before processing our own.  Useful for including "apps"
  * templates - HTML templates which can be use by this component
  * css - styling info for this component
  * scripts - javascript for this component, usually defines one or more custom HTML elements which implement the app's behavior
