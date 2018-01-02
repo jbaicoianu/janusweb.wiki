@@ -7,10 +7,8 @@ The upcoming (Jan 2018) JanusWeb release includes a brand new UI system which ca
 The UI is defined in JSON files which specify a number of sections which control dependency loading:
  * includes - pull in other UI configs before processing our own
  * templates - HTML templates which can be use by this component
- * css
- * scripts
-
-
+ * css - styling info for this component
+ * scripts - javascript for this component, usually defines one or more custom HTML elements which implement the app's behavior
 
 ## Default UI
 default.json:
@@ -78,6 +76,8 @@ Main navigation element.  Contains a loading indicator, a URL bar, and notificat
 ![Navigation Panel](https://i.imgur.com/xwOdhEo.png)
 
 ## janus-ui-notifications
+A component for showing messages to the user, triggered by events in the client
+
 ## janus-ui-partymode
 A list of users whose locations are discoverable
 
