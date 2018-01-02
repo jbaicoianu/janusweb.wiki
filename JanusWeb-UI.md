@@ -55,3 +55,17 @@ default.html
   </ui-buttonbar>
 </ui-panel>
 ```
+
+# Proposed WebUI Apps
+## janus-ui-inventory
+## janus-ui-chat
+## janus-ui-splash
+## janus-ui-avatar
+## janus-ui-bookmarks
+## janus-ui-navigation
+## janus-ui-notifications
+## janus-ui-partymode
+## janus-ui-popular
+## janus-ui-settings
+## janus-ui-virtualgamepad
+## janus-ui-sounds
