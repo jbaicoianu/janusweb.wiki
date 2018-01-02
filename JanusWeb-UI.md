@@ -62,17 +62,38 @@ An extensible UI for showing "asset palettes", allowing drag-and-drop object cre
 
 ![Inventory Mockup](https://i.imgur.com/UYBBd1r.png)
 
-## janus-ui-chat
 ## janus-ui-splash
 A splash screen to orient the user and give them some ideas about where to go.
 
 ![Splash Screen Mockup](https://i.imgur.com/U680BCJ.png)
+
 ## janus-ui-avatar
+UI for changing and viewing your avatar
+
 ## janus-ui-bookmarks
+Grid of bookmarked rooms
+
 ## janus-ui-navigation
+Main navigation element.  Contains a loading indicator, a URL bar, and notifications into one element.
+![Navigation Panel](https://i.imgur.com/xwOdhEo.png)
+
 ## janus-ui-notifications
 ## janus-ui-partymode
+A list of users whose locations are discoverable
+
 ## janus-ui-popular
+A grid of currently-popular rooms
+
+![Popular Rooms Mockup](https://i.imgur.com/8UQYT5c.png)
+
 ## janus-ui-settings
+Dialog for changing client settings
+
 ## janus-ui-virtualgamepad
+An on-screen virtual gamepad for touchscreen devicees
+
+## janus-ui-chat
+Text-based chat UI.  Could possibly integrate a user list and VOIP controls.
+
 ## janus-ui-sounds
+An interface for changing sound parameters (mute/unmute, set volume, VOIP, etc).  Proposed behavior is that client starts muted by default, and if a room attempts to play a sound while muted, this UI shows a small non-obtrusive notification.
