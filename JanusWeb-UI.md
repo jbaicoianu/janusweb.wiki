@@ -73,6 +73,7 @@ Grid of bookmarked rooms
 
 ## janus-ui-navigation
 Main navigation element.  Contains a loading indicator, a URL bar, and notifications into one element.
+
 ![Navigation Panel](https://i.imgur.com/xwOdhEo.png)
 
 ## janus-ui-notifications
