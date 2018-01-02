@@ -58,6 +58,8 @@ default.html
 
 # Proposed WebUI Apps
 ## janus-ui-inventory
+An extensible UI for showing "asset palettes", allowing drag-and-drop object creation from multiple sources
+![Inventory Mockup](https://i.imgur.com/UYBBd1r.png)
 ## janus-ui-chat
 ## janus-ui-splash
 ## janus-ui-avatar
