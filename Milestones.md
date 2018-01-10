@@ -1,11 +1,9 @@
-## 2.0 - ??? (estimate 2018)
+## 2.0 - ??? (estimate mid-2018)
 * New HTML5 mark-up
-
-## 1.3 - ??? (estimate December 2017)
 * AR.js integration
 * Holographic display support
 
-## 1.2 - ??? (estimate September 2017)
+## 1.2 - ??? (estimate January 2018)
 * Improved UI
 * Player collisions
 * Party mode
