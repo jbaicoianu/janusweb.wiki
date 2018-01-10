@@ -2,6 +2,7 @@
 * New HTML5 mark-up
 * AR.js integration
 * Holographic display support
+* Video sharing/streaming
 
 ## 1.2 - ??? (estimate January 2018)
 * Improved UI
@@ -9,7 +10,6 @@
 * Party mode
 * VOIP upgrade
 * Seamless portals
-* Video sharing/streaming
 
 ## 1.1 - August 1, 2017
 * Simple edit mode (drag and drop, object manipulation, etc)
