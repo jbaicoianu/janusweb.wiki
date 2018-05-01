@@ -24,8 +24,10 @@ For example, HTML doesn't have a tag which represents a tabbed content control. 
 
   // After the dependencies above have been loaded, load the following scripts and CSS
   // Paths that begin with ./ are loaded relative to their app's json file
+  // Format: [ "./someLibrary-1.2.3.js", "./myapp.js" ]
   "scripts": [
   ],
+  // Format: [ "./myapp.css" ]
   "css": [
   ],
 
