@@ -54,15 +54,14 @@ elation.component.add('janusweb.loadingindicator', function() {
   this.setRoom = function(room) {
     if (this.room !== room) {
       this.room = room;
-      elation.events.add(room, 'room_load_queued', elation.bind(this, this.handleRoomLoadQueued));
-      elation.events.add(room, 'room_load_start', elation.bind(this, this.handleRoomLoadStart));
-      elation.events.add(room, 'room_load_processing', elation.bind(this, this.handleRoomLoadProcessing));
-      elation.events.add(room, 'room_load_processed', elation.bind(this, this.handleRoomLoadProcessed));
-      elation.events.add(room, 'room_load_complete', elation.bind(this, this.handleRoomLoadComplete));
-      elation.events.add(room, 'room_load_progress', elation.bind(this, this.handleRoomLoadProgress));
-      elation.events.add(room, 'room_add_asset', elation.bind(this, this.handleRoomAddAsset));
+      room.addEventListener('room_load_queued', (ev) => this.handleRoomLoadQueued(ev));
+      room.addEventListener('room_load_start', (ev) => this.handleRoomLoadStart(ev));
+      room.addEventListener('room_load_processing', (ev) => this.handleRoomLoadProcessing(ev));
+      room.addEventListener('room_load_processed', (ev) => this.handleRoomLoadProcessed(ev));
+      room.addEventListener('room_load_complete', (ev) => this.handleRoomLoadComplete(ev));
+      room.addEventListener('room_load_progress', (ev) => this.handleRoomLoadProgress(ev));
+      room.addEventListener('room_add_asset', (ev) => this.handleRoomAddAsset(ev));
     }
   }
-  
 });
 ```
