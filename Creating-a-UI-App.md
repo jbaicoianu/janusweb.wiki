@@ -9,7 +9,7 @@ Creating a custom app is simple if you already know some basic HTML and Javascri
 For example, HTML doesn't have a tag which represents a tabbed content control.  If you want tabs in HTML, you have to build them out of other elements, style them, and attach some JS to them.  Web Components let us define a new custom HTML element, ```<ui-tabs>```, and then we can define any number of ```<ui-tab label="My Tab">...</ui-tab>``` elements within it.  This makes it super easy to reuse these controls as many times as you want on a page - they can be nested and arranged to create more complex UIs out of the basic building blocks.
 
 ## Defining your App
-```json
+```js
 {
   // Apps can include other apps!
   // Format: { "myapp": "path/to/myapp.json", ... }
