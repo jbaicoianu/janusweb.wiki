@@ -50,18 +50,82 @@ Pretty straightforward, but each of these is going to require its own custom com
 
 We'll use these events to set our indicator's HTML class, then we can handle most of the styling for our various states in CSS.
 ```javascript
-elation.component.add('janusweb.loadingindicator', function() {
-  this.setRoom = function(room) {
+elation.elements.define('janus.ui.statusindicator', class extends elation.elements.ui.indicator {
+  // The create function is called whenever an instance of this element is added to the page
+  create() {
+    // Inside of this function, we can create other HTML elements which make up this element.
+    // Any basic HTML elements can be used here, as well as other custom elements
+    // For example, this particular component has an inner div, which holds a canvas.  It then
+    // updates the canvas whenever the state of the room changes, and reflects the loading status
+    // graphically.
+    this.inner = elation.elements.create('div', {
+      class: 'inner',
+      append: this
+    });
+    this.canvas = document.createElement('canvas');
+    this.inner.appendChild(this.canvas);
+
+    // Get client references
+    this.client = this.getClient();
+    this.janusweb = this.client.janusweb;
+
+    // FIXME - the janusweb object should expose addEventListener()
+    elation.events.add(this.janusweb, 'room_load_start', (ev) => this.updateCurrentRoom(ev.data));
+  }
+  // We'll call this function any time the JanusWeb client starts loading a new room
+  updateCurrentRoom(room) {
     if (this.room !== room) {
       this.room = room;
-      room.addEventListener('room_load_queued', (ev) => this.handleRoomLoadQueued(ev));
-      room.addEventListener('room_load_start', (ev) => this.handleRoomLoadStart(ev));
-      room.addEventListener('room_load_processing', (ev) => this.handleRoomLoadProcessing(ev));
-      room.addEventListener('room_load_processed', (ev) => this.handleRoomLoadProcessed(ev));
-      room.addEventListener('room_load_complete', (ev) => this.handleRoomLoadComplete(ev));
-      room.addEventListener('room_load_progress', (ev) => this.handleRoomLoadProgress(ev));
-      room.addEventListener('room_add_asset', (ev) => this.handleRoomAddAsset(ev));
+      // Set up some event listeners for the new room, so we can respond as it loads
+      room.addEventListener('room_load_queued', (ev) => this.updateStatus('queued', ev));
+      room.addEventListener('room_load_start', (ev) => this.updateStatus('downloading', ev));
+      room.addEventListener('room_load_processing', (ev) => this.updateStatus('processing', ev));
+      room.addEventListener('room_load_complete', (ev) => this.updateStatus('complete', ev));
+      room.addEventListener('room_load_error', (ev) => this.updateStatus('error', ev));
+
+      // Update our list of assets as they're added
+      room.addEventListener('room_load_processed', (ev) => this.updateRoomAssets(ev));
+      room.addEventListener('room_load_progress', (ev) => this.updateProgress(ev));
+      room.addEventListener('room_add_asset', (ev) => this.roomAddAsset(ev));
     }
   }
+  updateStatus(status, ev) {
+    if (this.room.parseerror) {
+      // Force error status to remain if an error is thrown
+      status = 'error';
+    }
+
+    // Set our current status as a class name on this element.  Clear our previous status, if set
+    if (this.currentstatus && this.currentstatus != status) {
+      this.removeclass(this.currentstatus);
+    }
+    this.addclass(status);
+    this.currentstatus = status;
+
+    if (status == 'complete') {
+      this.percent = 1;
+      this.refresh();
+    }
+  }
+
+  // This function is called any time we call this.refresh(), which we do any time our data changes
+  // The render function runs as part of the browser's render loop, so it is automatically rate limited to 60fps
+  render() {
+    var canvas = this.canvas;
+    var ctx = canvas.getContext('2d');
+
+    // Fit the canvas to the inner container
+    canvas.width = this.inner.offsetWidth;
+    canvas.height = this.inner.offsetHeight;
+
+    // Draw a circular arc representing the loading progress of the page
+    ctx.beginPath();
+    ctx.moveTo(canvas.width / 2, canvas.height / 2);
+    ctx.arc(canvas.width / 2, canvas.height / 2, canvas.width / 2, -Math.PI/2, (2 * Math.PI * this.percent - Math.PI/2));
+    ctx.closePath();
+    ctx.fillStyle = (this.currentstatus == 'complete' ? 'green' : 'darkgreen');
+    ctx.fill();
+  }
+
 });
 ```
