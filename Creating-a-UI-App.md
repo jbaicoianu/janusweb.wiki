@@ -70,3 +70,8 @@ myapp-confabulator[done] {
   background: rgba(0, 255, 0, .2);
 }
 ```
+
+## Installing Your App
+Ok, we've got our app defined.  Great!  Now we have to install it so we can use it.  To do this, first we need to make the files accessible on the web somewhere.  Just put them all in a directory somewhere, and get the for your app's JSON file.  For our example, we'll say it's hosted at ```https://mysite.com/myapp/myapp.json```.
+
+Open up a JanusWeb client, and go into the settings menu.  Under the UI tab, find the button that says "Add App", and click it.  In the dialog that shows up, enter the URL to your app's json file.  This should download and install the app in your client, and you should now see your ```<myapp-confabulator>``` component in the list of available components.
