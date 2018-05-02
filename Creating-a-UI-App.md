@@ -9,40 +9,28 @@ Creating a custom app is simple if you already know some basic HTML and Javascri
 For example, HTML doesn't have a tag which represents a tabbed content control.  If you want tabs in HTML, you have to build them out of other elements, style them, and attach some JS to them.  Web Components let us define a new custom HTML element, ```<ui-tabs>```, and then we can define any number of ```<ui-tab label="My Tab">...</ui-tab>``` elements within it.  This makes it super easy to reuse these controls as many times as you want on a page - they can be nested and arranged to create more complex UIs out of the basic building blocks.
 
 ## Defining your App
-We start with a JSON file which tells us what files and dependencies are involved in making this app.  (NOTE - comments are not valid in JSON, they've been added here for readability - make sure you remove them if you copy-paste from this example!)
-
-```js
+#### myapp.json
+We start with a JSON file which tells us what files and dependencies are involved in making this app.  We'll start with the most basic possible app, which consists of one JS and one CSS file.  Within this app, we'll be defining one component, an HTML element named ```<myapp-confabulator>```.
+```json
 {
-  // Apps can include other apps!
   "apps": {
-    "otherapp": "https://mysite.com/apps/otherapp.json"
   },
-
-  // A list of HTML files to load into named templates.
-  // Paths that begin with ./ are loaded relative to their app's json file
   "templates": {
-    "myapp.item": "./item.html"
   },
-1
-  // After the dependencies above have been loaded, load the following scripts and CSS
-  // Paths that begin with ./ are loaded relative to their app's json file
   "scripts": [
-    "./someLibrary-1.2.3.js",
     "./myapp.js"
   ],
   "css": [
     "./myapp.css"
   ],
-
-  // List the components that this app exports
   "components": [
     "myapp-confabulator"
   ]
 }
 ```
-This defines an app which includes one other app (useful if you want to define libraries of apps), defines one template (more on this later), and then includes one external library, along with our app's main JS and CSS files.  Within the JS file, we're going to define one component, an HTML element named ```<myapp-confabulator>```.  We'll start off just making it display some simple text, which will change when we click anywhere on the element.
 
-Our JS file looks like this:
+#### myapp.js
+Within the JS file, we're going to define how our ```<myapp-confabulator>``` element looks and works.  We'll start off just making it display some simple text, which will change when we click anywhere on the element.
 ```js
 elation.elements.define('myapp-confabulator', class extends elation.elements.base {
   // The init function gets called to define the object, and is used to define any attributes the element has
@@ -64,8 +52,10 @@ elation.elements.define('myapp-confabulator', class extends elation.elements.bas
   }
 });
 ```
+#### myapp.css
 
 Last but not least, we'll want to style our component.  If we're composing something more complex using the built-in UI components this step may not be necessary for every element you define - but the option is there to tweak to your heart's content!
+
 ```css
 /* 
  * We've defined a new HTML element, <myapp-confabulator>, so our selector is an element selector
