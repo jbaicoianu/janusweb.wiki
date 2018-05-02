@@ -38,6 +38,7 @@ We start with a JSON file which tells us what files and dependencies are involve
   "components": [
     "myapp-confabulator"
   ]
+}
 ```
 This defines an app which includes one other app (useful if you want to define libraries of apps), defines one template (more on this later), and then includes one external library, along with our app's main JS and CSS files.  Within the JS file, we're going to define one component, an HTML element named ```<myapp-confabulator>```.  We'll start off just making it display some simple text, which will change when we click anywhere on the element.
 
