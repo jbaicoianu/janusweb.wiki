@@ -44,17 +44,21 @@ elation.elements.define('myapp-confabulator', class extends elation.elements.bas
   // The create function gets called for each instance of this element as it's added to the page
   create() {
     this.innerHTML = 'Hello world!';
+
+    // Set up an event listener for the 'click' handler.  All standard DOM events can be handled this way,
+    // as well as any custom events that this component might fire in response to some change
     this.addEventListener('click', (ev) => this.handleClick(ev));
   }
   handleClick(ev) {
     console.log('I was clicked!');
     this.innerHTML = 'Goodbye everybody';
+    this.done = true;
   }
 });
 ```
 #### myapp.css
 
-Last but not least, we'll want to style our component.  If we're composing something more complex using the built-in UI components this step may not be necessary for every element you define - but the option is there to tweak to your heart's content!
+Last but not least, we'll want to style our component.  If we're composing something more complex using the built-in UI components (more on that later) this step may not be necessary for every element you define - but the option is there to tweak to your heart's content!
 
 ```css
 /* 
@@ -63,15 +67,19 @@ Last but not least, we'll want to style our component.  If we're composing somet
 */
 myapp-confabulator {
   border: 1px solid black;
-  background: rgba(255,0,0,.2);
+  background: #900;
+  padding: .5em;
 }
 /* Attribute-based selectors are very useful for styling the various states of our custom element */
 myapp-confabulator[done] {
-  background: rgba(0, 255, 0, .2);
+  background: #090;
 }
 ```
 
 ## Installing Your App
 Ok, we've got our app defined.  Great!  Now we have to install it so we can use it.  To do this, first we need to make the files accessible on the web somewhere.  Just put them all in a directory somewhere, and get the for your app's JSON file.  For our example, we'll say it's hosted at ```https://mysite.com/myapp/myapp.json```.
 
-Open up a JanusWeb client, and go into the settings menu.  Under the UI tab, find the button that says "Add App", and click it.  In the dialog that shows up, enter the URL to your app's json file.  This should download and install the app in your client, and you should now see your ```<myapp-confabulator>``` component in the list of available components.
+Open up a JanusWeb client, and go into the settings menu.  Under the UI tab, find the button that says "Add App", and click it.  In the dialog that shows up, enter the URL to your app's json file.  This should download and install the app in your client, and you should now see your ```<myapp-confabulator>``` component in the list of available components.  Click on your new component and drag it out, then drop it into one of the predefined panel areas on the page (top left, top, top right, left, right, bottom left, bottom, bottom right).  Your new component should appear, and you should be able to click it to activate its behavior.
+
+## Next Steps
+Ok great - we've got our hello world app working, and installed in our UI.  Next, we'll work on a real example, to show how we can use this sort of app to extend JanusWeb's built in functionality, and to demonstrate how to use the included UI library to build more advanced components out of existing components.  (TODO - link to this article when it's done)
