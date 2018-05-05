@@ -66,6 +66,7 @@ Last but not least, we'll want to style our component.  If we're composing somet
  * No classes or id necessary, but of course, always supported!
 */
 myapp-confabulator {
+  display: block;
   border: 1px solid black;
   background: #900;
   padding: .5em;
