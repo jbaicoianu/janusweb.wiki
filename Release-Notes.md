@@ -11,6 +11,8 @@
 
 * Improved editor UI adds in-scene manipulator widgets and improved keyboard/mouse controls for posing objects in the scene.  Drag and drop images, video, sounds, 3d models, and website URLs from local files or from other websites.  Position, rotate, and scale them using the gizmo, keyboard shortcuts, or the mousewheel.
 
+### WebXR Support
+* WebXR is coming soon, now we're ready for it!  At some point in the near future, browsers will make the switch from WebVR to WebXR, and 
 ### Physics debugging tool
 
 * Activate physics debug mode to see colliders overlaid on the visible scene, as well as visual debug info about each object's projectile motion, active forces, and collisions as they happen.
