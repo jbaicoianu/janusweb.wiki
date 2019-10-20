@@ -3,21 +3,21 @@
 
 ## New Features
 
-### Updated to Three.js r107
+### Updated to Three.js r109
 
-* This upgrade has been a long time coming.Â  We've been using r97 with some custom patches for over a year now.Â  Three.js has gone through a number of major system upgrades since then, and includes huge improvements to PBR material/lights, glTF workflow, WebVR and WebXR, skinned meshes, tonemapping, and countless other features.Â  Many of these upgrades combine together to immediately improve the render quality of scenes which are set up with PBR and well-crafted lighting, and all of the new functionality exposed by the Three.js library is now available to use in custom elements and room scripts.Â  This is also the first time in years that we've been able to run an unpatched off-the-shelf version of Three.js, due to a number of our patches landing in Three.js core.Â  This should make future upgrades much easier to handle, since Three.js has stabilized a lot since we started.
+* This upgrade has been a long time coming.  We've been using Three.js r97 with some custom patches for over a year now.  Three.js has gone through a number of major system upgrades since then, and includes huge improvements to PBR material/lights, glTF workflow, WebVR and WebXR, skinned meshes, tonemapping, and countless other features.  Many of these upgrades combine together to immediately improve the render quality of scenes which are set up with PBR and well-crafted lighting, and all of the new functionality exposed by the Three.js library is now available to use in custom elements and room scripts.  This is also the first time in years that we've been able to run an unpatched off-the-shelf version of Three.js, due to a number of our patches landing in Three.js core.  This should make future upgrades much easier to handle, since Three.js has stabilized a lot since we started.
 
 ### Tonemapping
 
-* Exert more control over the output of your scene with tonemapping.Â  Set the room's ```tonemapping_type``` and ```tonemapping_exposure``` attributes to lighten or darken the scene, making it easier to create moody dark scenes without them feeling underlit, and bright scenes without being too washed out.Â  Changing this dynamically can be used to simulate eyes adjusting between dark and light.
+* Exert more control over the output of your scene with tonemapping.  Set the room's ```tonemapping_type``` and ```tonemapping_exposure``` attributes to lighten or darken the scene, making it easier to create moody dark scenes without them feeling underlit, and bright scenes without being too washed out.  Changing this dynamically can be used to simulate eyes adjusting between dark and light.
 	* JML
-		* ``````
+		* ```<room tonemapping_exposure=".5" tonemapping_type="acesfilmic">```
 	* Script
 		* ```room.tonemapping_exposure = .5;```
 
 ### New Editor
 
-* Improved editor UI adds in-scene manipulator widgets and improved keyboard/mouse controls for posing objects in the scene
+* Improved editor UI adds in-scene manipulator widgets and improved keyboard/mouse controls for posing objects in the scene.  Drag and drop images, video, sounds, 3d models, and website URLs from local files or from other websites.  Position, rotate, and scale them using the gizmo, keyboard shortcuts, or the mousewheel.
 
 ### Physics debugging tool
 
@@ -27,7 +27,7 @@
 
 * Dynamic dependency resolution for rooms scripts lets you easily pull in components that you or others have written, and compose them within your scene, without having to track down URLs manually.
 	* JML
-		* ``````
+		* ```<room require="treasurechest"><treasurechest pos="1 2 3" />```
 		* ``````
 	* Script
 		* ```room.require('treasurechest').then(...)```
@@ -36,14 +36,14 @@
 
 * Lock objects to face towards camera, aligned to the specified axis
 	* JML
-		* ``````
+		* ```<object id="plane" billboard="y" />```
 	* Script
 		* ```room.objects['foo'].billboard = 'y'```
 		* ```room.createObject('object', { id: 'plane', billboard: 'y' })```
 
 ### Texture offset/repeat/rotation
 
-* Allows you to alter texture scaling and rotation via object attributes.Â  Can be used to create repeated tiling textures, or to implement atlasing or sprite animation strips.
+* Allows you to alter texture scaling and rotation via object attributes.  Can be used to create repeated tiling textures, or to implement atlasing or sprite animation strips.
 	* JML
 		* ``````
 	* Script
@@ -60,7 +60,7 @@
 
 ### Depth buffer controls
 
-* Control whether an object writes to or tests against the depth buffer.Â  Can be used to resolve transparency problems and overlay effects
+* Control whether an object writes to or tests against the depth buffer.  Can be used to resolve transparency problems and overlay effects
 	* JML
 		* ``````
 	* Script
@@ -72,13 +72,13 @@
 
 ### Per-object control contexts
 
-* When defining custom objects, control contexts can be used to define special keyboard, mouse, and gamepad bindings that apply when your object is active.Â  For example, the player has its own default control context which implements WASD movement, but if the player enters into a car, the car can activate its own control context which captures WASD to drive the car while the player sits inside
+* When defining custom objects, control contexts can be used to define special keyboard, mouse, and gamepad bindings that apply when your object is active.  For example, the player has its own default control context which implements WASD movement, but if the player enters into a car, the car can activate its own control context which captures WASD to drive the car while the player sits inside
 	* Script
 		* ```// TODO - write a control context example```
 
 ### Custom shader support
 
-* Define custom shaders using markup which references external .glsl files.Â  Specify custom uniforms and attributes in markup, and change their values in code.
+* Define custom shaders using markup which references external .glsl files.  Specify custom uniforms and attributes in markup, and change their values in code.
 	* JML
 		* ``````
 		* ``````
@@ -87,7 +87,7 @@
 
 ### Event bubbling for custom events
 
-* When your custom object emits custom events, these events now bubble up to the room unless otherwise specified.Â  This allows for objects to respond to events which were thrown somewhere else in the room, without having to know ahead of time who was going to throw it.
+* When your custom object emits custom events, these events now bubble up to the room unless otherwise specified.  This allows for objects to respond to events which were thrown somewhere else in the room, without having to know ahead of time who was going to throw it.
 	* Script
 		* ```// TODO - write an event bubbling example```
 
@@ -99,7 +99,7 @@
 
 ### Room "flying" option
 
-* Control whether player is flying or if they are walking.Â  Default is currently flying, disabling this will enable gravity so make sure you have a collision mesh that works well.
+* Control whether player is flying or if they are walking.  Default is currently flying, disabling this will enable gravity so make sure you have a collision mesh that works well.
 	* JML
 		* ``````
 	* Script
@@ -121,7 +121,7 @@
 
 ### Mesh colliders
 
-* Per-triangle collision detection for mesh colliders.Â  Currently works with spheres, needs more work for cubes, cylinders, etc.
+* Per-triangle collision detection for mesh colliders.  Currently works with spheres, needs more work for cubes, cylinders, etc.
 	* JML
 		* ``````
 
@@ -192,7 +192,7 @@
 
 ### DWebCamp 2019
 
-* A custom experience built for the Decentralized Web Camp event in July 2019Â  Demonstrates a number of new components such as and , which make use of the package repository system.
+* A custom experience built for the Decentralized Web Camp event in July 2019.  Demonstrates a number of new components such as ```<mindmap>``` and ```<treasurechest>```, which make use of the package repository system.
 
 ### Depth buffer test
 
