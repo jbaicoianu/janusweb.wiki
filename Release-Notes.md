@@ -15,7 +15,7 @@
 * WebXR is coming soon, now we're ready for it!  At some point in the near future, browsers will make the switch from WebVR to WebXR, and we'll continue to support both.  As WebXR matures, this will also give us access to other platforms like phone and headset-based AR.
 
 ### Exokit Support
-* In addition to supporting WebXR directly, we now have full compatibility with Exokit as well, allowing JanusWeb to be composedwith other WebXR-based apps as reality layers within the Exokit browser.
+* In addition to supporting WebXR directly, we now have full compatibility with Exokit as well, allowing JanusWeb to be composed with other WebXR-based apps as reality layers within the Exokit browser.  This also gives us another route to display content on headsets which may not yet support WebXR natively.
 
 
 ### Physics debugging tool
