@@ -7,14 +7,6 @@
 
 * This upgrade has been a long time coming.  We've been using Three.js r97 with some custom patches for over a year now.  Three.js has gone through a number of major system upgrades since then, and includes huge improvements to PBR material/lights, glTF workflow, WebVR and WebXR, skinned meshes, tonemapping, and countless other features.  Many of these upgrades combine together to immediately improve the render quality of scenes which are set up with PBR and well-crafted lighting, and all of the new functionality exposed by the Three.js library is now available to use in custom elements and room scripts.  This is also the first time in years that we've been able to run an unpatched off-the-shelf version of Three.js, due to a number of our patches landing in Three.js core.  This should make future upgrades much easier to handle, since Three.js has stabilized a lot since we started.
 
-### Tonemapping
-
-* Exert more control over the output of your scene with tonemapping.  Set the room's ```tonemapping_type``` and ```tonemapping_exposure``` attributes to lighten or darken the scene, making it easier to create moody dark scenes without them feeling underlit, and bright scenes without being too washed out.  Changing this dynamically can be used to simulate eyes adjusting between dark and light.
-	* JML
-		* ```<room tonemapping_exposure=".5" tonemapping_type="acesfilmic">```
-	* Script
-		* ```room.tonemapping_exposure = .5;```
-
 ### New Editor
 
 * Improved editor UI adds in-scene manipulator widgets and improved keyboard/mouse controls for posing objects in the scene.  Drag and drop images, video, sounds, 3d models, and website URLs from local files or from other websites.  Position, rotate, and scale them using the gizmo, keyboard shortcuts, or the mousewheel.
@@ -31,6 +23,14 @@
 		* ``````
 	* Script
 		* ```room.require('treasurechest').then(...)```
+
+### Tonemapping
+
+* Exert more control over the output of your scene with tonemapping.  Set the room's ```tonemapping_type``` and ```tonemapping_exposure``` attributes to lighten or darken the scene, making it easier to create moody dark scenes without them feeling underlit, and bright scenes without being too washed out.  Changing this dynamically can be used to simulate eyes adjusting between dark and light.
+	* JML
+		* ```<room tonemapping_exposure=".5" tonemapping_type="acesfilmic">```
+	* Script
+		* ```room.tonemapping_exposure = .5;```
 
 ### Billboard attribute
 
@@ -49,14 +49,6 @@
 	* Script
 		* ```let sprite = room.createObject('object', { id: 'plane', image_id: 'spritesheet01', texture_repeat: [1/numframes, 1]});```
 		* ```sprite.update = (dt) => { if (frametime + dt >= nextframe) { sprite.texture_offset.x = framenum++ % numframes; nextframe = now + frametime; } }```
-
-### Generative geometry
-
-* Specify custom lists of vertices, face indices, normals, and uvs to generate new geometry via scripts
-	* JML
-		* ``````
-	* Script
-		* ```room.loadNewAsset('object', { id: 'mycustomgeo', mesh_verts: [...], mesh_faces: [...], mesh_normals: [...], mesh_uvs: [...] })```
 
 ### Depth buffer controls
 
@@ -91,6 +83,14 @@
 	* Script
 		* ```// TODO - write an event bubbling example```
 
+### Generative geometry
+
+* Specify custom lists of vertices, face indices, normals, and uvs to generate new geometry via scripts
+	* JML
+		* ``````
+	* Script
+		* ```room.loadNewAsset('object', { id: 'mycustomgeo', mesh_verts: [...], mesh_faces: [...], mesh_normals: [...], mesh_uvs: [...] })```
+
 ### Toon shading (experimental)
 
 * Uses MeshToonMaterial to give objects a simple celshaded lighting model
@@ -121,7 +121,7 @@
 
 ### Mesh colliders
 
-* Per-triangle collision detection for mesh colliders.  Currently works with spheres, needs more work for cubes, cylinders, etc.
+* Limited per-triangle collision detection for mesh colliders.  Currently works with spheres, needs more work for cubes, cylinders, etc.
 	* JML
 		* ``````
 
