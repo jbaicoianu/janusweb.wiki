@@ -12,7 +12,12 @@
 * Improved editor UI adds in-scene manipulator widgets and improved keyboard/mouse controls for posing objects in the scene.  Drag and drop images, video, sounds, 3d models, and website URLs from local files or from other websites.  Position, rotate, and scale them using the gizmo, keyboard shortcuts, or the mousewheel.
 
 ### WebXR Support
-* WebXR is coming soon, now we're ready for it!  At some point in the near future, browsers will make the switch from WebVR to WebXR, and 
+* WebXR is coming soon, now we're ready for it!  At some point in the near future, browsers will make the switch from WebVR to WebXR, and we'll continue to support both.  As WebXR matures, this will also give us access to other platforms like phone and headset-based AR.
+
+### Exokit Support
+* In addition to supporting WebXR directly, we now have full compatibility with Exokit as well, allowing JanusWeb to be composedwith other WebXR-based apps as reality layers within the Exokit browser.
+
+
 ### Physics debugging tool
 
 * Activate physics debug mode to see colliders overlaid on the visible scene, as well as visual debug info about each object's projectile motion, active forces, and collisions as they happen.
