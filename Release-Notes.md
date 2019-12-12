@@ -1,4 +1,26 @@
 # 1.5
+## 1.5.2 (December 12, 2019)
+### Client improvements
+  * Improved mobile touch controls
+  * Reduced mouse smoothing for more responsive mouse movement
+  * New client arguments ```<janus-viewer shownavigation="false" corsproxy="<url>"></janus-viewer>```
+  * Disabled Google Analytics tracking
+### Edit mode improvements
+  * Sync view source text editor with in-game build-mode changes
+  * Show light helpers in edit mode
+  * Show markup parse errors
+### New Markup/API/assets
+  * ```<light light_penumbra="[0-1]" light_decay="[1-2]" />
+  * ```object.lookAt()``` / ```player.lookAt()```
+  * ```<object fog="false"/>``` parameter for disabling fog on a per-object basis
+  * image_id thumbnails on videos
+  * Basis texture support
+### New Elements
+  * ```<deepzoom>```
+  * ```<streetlight>```
+  * ```<path>``` / ```<pathpoint>```
+  * ```<scrollpath>```
+  * ```<elasticband>```
 
 ## JanusWeb 1.5 (October 20, 2019)
 
