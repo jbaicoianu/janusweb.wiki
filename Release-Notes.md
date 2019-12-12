@@ -10,7 +10,7 @@
   * Show light helpers in edit mode
   * Show markup parse errors
 ### New Markup/API/assets
-  * ```<light light_penumbra="[0-1]" light_decay="[1-2]" />
+  * ```<light light_penumbra="[0-1]" light_decay="[1-2]" />```
   * ```object.lookAt()``` / ```player.lookAt()```
   * ```<object fog="false"/>``` parameter for disabling fog on a per-object basis
   * image_id thumbnails on videos
