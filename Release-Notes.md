@@ -13,7 +13,7 @@
   * ```<light light_penumbra="[0-1]" light_decay="[1-2]" />```
   * ```object.lookAt()``` / ```player.lookAt()```
   * ```<object fog="false"/>``` parameter for disabling fog on a per-object basis
-  * image_id thumbnails on videos
+  * image_id thumbnails on videos and websurfaces
   * Basis texture support
 ### New Elements
   * ```<deepzoom>```
