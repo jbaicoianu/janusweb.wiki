@@ -8,6 +8,7 @@ room.registerElement('monster', {
   monstername: 'anonymous',
   create() {
     this.model = this.createObject('object', { id: 'zombie-model' });
+    this.attacking = false;
   },
   update(dt) {
     if (this.findPlayerNearby()) {
@@ -21,9 +22,18 @@ room.registerElement('monster', {
   },
   beginAttack() {
     // This can do whatever you want it to
+    this.attacking = player;
+
+    // When we're done, we dispatch an event so that other parts of the script can know what we're doing
+    this.dispatchEvent({type: 'beginattack', target: this.attacking});
   },
   idle() {
      // Here we just stand around and growl every once in a while until we see something
+
+    if (this.attacking)
+      this.attacking = false;
+      this.dispatchEvent({type: 'idle'});
+    }
   }
 });
 ```
@@ -47,7 +57,7 @@ You can also spawn them from scripts:
 let newMonster = room.createObject('monster', { pos: V(Math.random() * 20, 0, Math.random() * 20) });
 ```
 
-You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported:
+You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported by all objects (some require colliders to be defined for the object):
       * ```onmouseover``` ```onmouseout``` ```onmousemove``` ```onclick``` ```onmousedown``` ```onmouseout```
       * ```ontouchstart``` ```ontouchmove``` ```ontouchend```
       * ```ongazeenter``` ```ongazemove``` ```ongazeleave``` ```ongazeactivate```
@@ -56,33 +66,29 @@ You can also add event listeners to existing objects to add custom behavior in r
       * ```oncreate``` ```onupdate```
       * ```onloadstart``` ```onloadprogress``` ```onload```
 
-
-## How do I define objects with custom behaviors?
-Register a custom element in a JS file:
-
+You can also respond to any of the custom elements that your element might emit using ```.dispatchEvent()```.  For instance, we can add handlers for when our ```<monster>``` objects start to attack, either in markup:
+```xml
+<fireboxroom>
+  <assets>
+    <assetscript src="mything.js"/>
+    <assetsound id="rawr" src="rawr.ogg"/>
+    <assetsound id="blargh" src="blargh.ogg"/>
+  </assets>
+  <room>
+    <monster pos="-1 0 0" monstername="Fred" onbeginattack="this.playSound({id: 'rawr', oneshot: true})"/>
+    <monster pos="1 0 0" monstername="Quizblorg" onbeginattack="this.playSound({id: 'blargh', oneshot: true})"/>
+  </room>
+</fireboxroom>
+```
+Or in code:
 ```javascript
-room.registerElement('mything', {
-  customattribute: 'defaultvalue',
-  create: function() {
-    ...
-  },
-  update(dt) {
-    ...
-  },
-  customBehavior() {
-    ...
-  },
-);
+let newMonster = room.createObject('monster', { pos: V(Math.random() * 20, 0, Math.random() * 20) });
+// Somewhere in my application, I keep a list of monsters and who their friends are
+// So if a monster starts to attack I can call his friends over to help out
+newMonster.addEventListener('beginattack', (ev) => alertMonsterFriends(newMonster, newMonster.attacking));
 ```
 
-Then pull it into your room as many times as you need:
 
-
-You can also spawn them in scripts:
-
-```javascript
-let mynewthing = room.createObject('mything', { pos: V(1,2,3), customattribute: 'hello' });
-```
 ## What is the component repository, and how do I use it?
 JanusWeb has built-in support for an NPM-like package repository which offers up a library of custom elements and their dependencies.  The default client is configured to load a default list of components, most of which are provided in the [Janus Custom Elements repository](https://github.com/jbaicoianu/janus-custom-components).  These include things like scenery (water, procedural trees/forests, etc), utility objects (instancedobjects, linesegments, labelsets), objects that work with certain types of media (recordplayer, tapedeck, projector), and more.
 
