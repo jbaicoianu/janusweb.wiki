@@ -1,6 +1,6 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
-* How do I use the component repository?
+## How do I use the component repository?
    * Markup:
 
         ```xml
@@ -18,7 +18,7 @@ This is a place to ask any questions you might have as you're learning to build 
         });
         ```
 
-* How do I define objects with custom behaviors?
+## How do I define objects with custom behaviors?
    * Register a custom element:
 
         ```javascript
@@ -35,7 +35,7 @@ This is a place to ask any questions you might have as you're learning to build 
         );
         ```
 
-* How do I make custom geometry?
+## How do I make custom geometry?
 
     ```javascript
     let geometry = new THREE.BufferGeometry();
@@ -45,15 +45,15 @@ This is a place to ask any questions you might have as you're learning to build 
     let mything = room.createObject('object', { id: 'mything' });
     ```
 
-* How do I set the default avatar for my room?
-* What file formats are supported?
+## How do I set the default avatar for my room?
+## What file formats are supported?
    * objects: glTF, OBJ, STL, PLY, DAE, FBX, VRML
    * images: JPG, PNG, GIF, SVG, BMP
    * sounds: mp3, ogg, wav
    * video: mp4, webm
-* Can I run my own presence server?
+## Can I run my own presence server?
    * Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
-* How do I add interactive elements to my room?
+## How do I add interactive elements to my room?
    * The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
 
         ```javascript
@@ -89,12 +89,12 @@ This is a place to ask any questions you might have as you're learning to build 
       * ```oncreate``` ```onupdate```
       * ```onloadstart``` ```onloadprogress``` ```onload```
 
-* Can I customize the UI?
-* How do I sync room changes across the network?
-* Can I generate custom rooms using code instead of markup?
-* How do I use edit mode?
-* How do I make my room load faster?
-* Can I attach objects to the player?
-* Can I control the camera?
-* Can I render different views of the same scene, eg, to make a top-down minimap?
+## Can I customize the UI?
+## How do I sync room changes across the network?
+## Can I generate custom rooms using code instead of markup?
+## How do I use edit mode?
+## How do I make my room load faster?
+## Can I attach objects to the player?
+## Can I control the camera?
+## Can I render different views of the same scene, eg, to make a top-down minimap?
 
