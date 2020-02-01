@@ -205,15 +205,20 @@ Some of our users in the past have done some very interesting experiments genera
 
 ### Generated room script (client side)
 It's also possible to generate a markup string on the client side, and load the room directly from that.  This is a bit hacky, but it's certainly possible if you want things to be self contained.
+```javascript
+// This string could be generated from a template, via string concatenation, fetched from a URL, or anything else
+let myroomsource = `
+  <fireboxroom>
+    <room>
+      <object id="sphere" />
+    </room>
+  </fireboxroom>`;
+janus.loadFromSource(myroomsource);
+```
 
 ### Translator script
 JanusWeb also has support for custom site translators, which can turn a URL hosted on an external site into a series of virtual rooms, without needing to place markup on those sites.  The most fully-built-out translator we have in JanusWeb is the [Reddit translator](https://github.com/jbaicoianu/janusweb/blob/master/scripts/translators/reddit.js), which can take any URL for a subreddit, eg (https://reddit.com/r/popular), and instead of rendering the 2d site we make an XHR request to Reddit's JSON API, then use the data it returns to automatically generate a virtual world that represents the latest state of that subreddit.
 
-```javascript
-// This string could be generated from a template, via string concatenation, fetched from a URL, or anything else
-let myroomsource = "<fireboxroom><room><object id="sphere" /></room></fireboxroom>;
-janus.loadFromSource(myroomsource);
-```
 
 
 
