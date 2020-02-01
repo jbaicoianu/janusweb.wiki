@@ -54,7 +54,9 @@ You can then add as many ```<monster>``` objects to your markup as you'd like:
 You can also spawn them from scripts:
 
 ```javascript
-let newMonster = room.createObject('monster', { pos: V(Math.random() * 20, 0, Math.random() * 20) });
+let newMonster = room.createObject('monster', {
+  pos: V(Math.random() * 20, 0, Math.random() * 20)
+});
 ```
 
 You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported by all objects (some require colliders to be defined for the object):
