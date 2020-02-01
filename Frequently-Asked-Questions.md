@@ -13,9 +13,15 @@ This is a place to ask any questions you might have as you're learning to build 
   * Register a custom element:
 
         room.registerElement('mything', {
-          create: function() { ... },
-          update(dt) { ... },
-          customBehavior() { ... },
+          create: function() {
+            ...
+          },
+          update(dt) {
+            ...
+          },
+          customBehavior() {
+            ...
+          },
         );
 
 * How do I make custom geometry?
