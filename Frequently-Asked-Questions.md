@@ -69,6 +69,7 @@ If you wish to generate some custom geometry, you can define a JanusWeb asset th
 
 ```javascript
 let geometry = new THREE.BufferGeometry();
+// Make a triangle with the points ```(-1,0,0)```, ```(0,0,1)```, ```(1, 0, 0)```
 geometry.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 0, 0, 1, 1, 0, 0], 3));
 geometry.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
 let material = new THREE.MeshPhongMaterial({color: 0x00ff00});
