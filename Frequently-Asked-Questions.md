@@ -19,21 +19,36 @@ This is a place to ask any questions you might have as you're learning to build 
         ```
 
 ## How do I define objects with custom behaviors?
-   * Register a custom element:
+Register a custom element in a JS file:
 
-        ```javascript
-        room.registerElement('mything', {
-          create: function() {
-            ...
-          },
-          update(dt) {
-            ...
-          },
-          customBehavior() {
-            ...
-          },
-        );
-        ```
+```javascript
+room.registerElement('mything', {
+  customattribute: 'defaultvalue',
+  create: function() {
+    ...
+  },
+  update(dt) {
+    ...
+  },
+  customBehavior() {
+    ...
+  },
+);
+```
+
+Then pull it into your room as many times as you need:
+
+```xml
+<fireboxroom>
+  <assets>
+    <assetscript src="mything.js"/>
+  </assets>
+  <room>
+    <mything id="thing1" pos="-1 0 0" customattribute="foo" />
+    <mything id="thing2" pos="1 0 0" customattribute="bar" />
+  </room>
+</fireboxroom>
+```
 
 ## How do I make custom geometry?
 
