@@ -37,13 +37,13 @@ This is a place to ask any questions you might have as you're learning to build 
 
 * How do I make custom geometry?
 
-        ```javascript
-        let geometry = new THREE.BufferGeometry();
-        let material = new THREE.MeshPhongMaterial({color: 0x00ff00});
-        let mesh = new THREE.Mesh(geometry, material);
-        room.loadNewAsset('object', { id: 'mything', object: mesh });
-        let mything = room.createObject('object', { id: 'mything' });
-        ```
+    ```javascript
+    let geometry = new THREE.BufferGeometry();
+    let material = new THREE.MeshPhongMaterial({color: 0x00ff00});
+    let mesh = new THREE.Mesh(geometry, material);
+    room.loadNewAsset('object', { id: 'mything', object: mesh });
+    let mything = room.createObject('object', { id: 'mything' });
+    ```
 
 * How do I set the default avatar for my room?
 * What file formats are supported?
