@@ -157,11 +157,23 @@ That being said, we were able to serve everyone's needs, hundreds of thousands o
       * ```onloadstart``` ```onloadprogress``` ```onload```
 
 ## Can I customize the UI?
+
 ## How do I sync room changes across the network?
+By default, only the player's position is synced over the network each frame.  If your script makes any changes to objects in the world, or spawns new objects, it can set ```sync="true"``` on the object which will cause the client to send the change over the network to the presence server, where it is duplicated out to everyone else.
+
+```javascript
+let ball = room.createObject('object', { id: 'sphere', pos: V(player.pos), vel: V(0,0,-5), scale: V(.2), sync: true });
+```
+
 ## Can I generate custom rooms using code instead of markup?
+
 ## How do I use edit mode?
+
 ## How do I make my room load faster?
+
 ## Can I attach objects to the player?
+
 ## Can I control the camera?
+
 ## Can I render different views of the same scene, eg, to make a top-down minimap?
 
