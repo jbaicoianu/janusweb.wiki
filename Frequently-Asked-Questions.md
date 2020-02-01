@@ -68,7 +68,7 @@ You can call these predefined elements into your page on the fly using either ``
 If you wish to generate some custom geometry, you can define a JanusWeb asset that refers to a any Three.js object.  This can be used to import data from any arbitrary format (like loading Doom maps from .wad files), or it can be used to procedurally generate geometry using libraries (like trees generated with proctree.js).  Here's an example of creating a simple triangle, most of this is just standard Three.js buffergeometry boilerplate (see these [Three.js BufferGeometry examples](https://threejs.org/examples/?q=buffergeometry#webgl_buffergeometry) for more info)
 
 ```javascript
-// Make a triangle with the points ```(-1,0,0)```, ```(0,0,1)```, ```(1, 0, 0)```
+// Make a triangle with the points (-1,0,0), (0,0,1), (1, 0, 0)
 let geometry = new THREE.BufferGeometry();
 geometry.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 0, 0, 1, 1, 0, 0], 3));
 geometry.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
