@@ -1,5 +1,62 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
+## How do I add interactive elements to my room?
+The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
+
+```javascript
+room.registerElement('monster', {
+  monstername: 'anonymous',
+  create() {
+    this.model = this.createObject('object', { id: 'zombie-model' });
+  },
+  update(dt) {
+    if (this.findPlayerNearby()) {
+      this.beginAttack();
+    } else {
+      this.idle();
+    }
+  },
+  findPlayerNearby() {
+    // Fill this in, it depends on your game!
+  },
+  beginAttack() {
+    // This can do whatever you want it to
+  },
+  idle() {
+     // Here we just stand around and growl every once in a while until we see something
+  }
+});
+```
+
+You can then add as many ```<monster>``` objects to your markup as you'd like:
+```xml
+<fireboxroom>
+  <assets>
+    <assetscript src="mything.js"/>
+  </assets>
+  <room>
+    <monster pos="-1 0 0" monstername="Fred" />
+    <monster pos="1 0 0" monstername="Quizblorg" />
+  </room>
+</fireboxroom>
+```
+
+You can also spawn them from scripts:
+
+```javascript
+let newMonster = room.createObject('monster', { pos: V(Math.random() * 20, 0, Math.random() * 20) });
+```
+
+You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported:
+      * ```onmouseover``` ```onmouseout``` ```onmousemove``` ```onclick``` ```onmousedown``` ```onmouseout```
+      * ```ontouchstart``` ```ontouchmove``` ```ontouchend```
+      * ```ongazeenter``` ```ongazemove``` ```ongazeleave``` ```ongazeactivate```
+      * ```oncollision``` ```ontrigger```
+      * ```onobjectchange```
+      * ```oncreate``` ```onupdate```
+      * ```onloadstart``` ```onloadprogress``` ```onload```
+
+
 ## How do I define objects with custom behaviors?
 Register a custom element in a JS file:
 
@@ -20,17 +77,6 @@ room.registerElement('mything', {
 
 Then pull it into your room as many times as you need:
 
-```xml
-<fireboxroom>
-  <assets>
-    <assetscript src="mything.js"/>
-  </assets>
-  <room>
-    <mything id="thing1" pos="-1 0 0" customattribute="foo" />
-    <mything id="thing2" pos="1 0 0" customattribute="bar" />
-  </room>
-</fireboxroom>
-```
 
 You can also spawn them in scripts:
 
@@ -119,42 +165,6 @@ However, while that functionality exists, it hasn't seen anywhere near the type 
 
 That being said, we were able to serve everyone's needs, hundreds of thousands of users navigating tens of thousands of worlds over 6 years, from the cheapest instance AWS has to offer and only rarely had this kind of issue.  If you're ever using JanusWeb in a scenario where you need to unlock more scale, please do let me know :)
 
-
-## How do I add interactive elements to my room?
-   * The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
-
-        ```javascript
-        room.registerElement('monster', {
-          create() {
-            this.model = this.createObject('object', { id: 'zombie-model' });
-          },
-          update(dt) {
-            if (this.findPlayerNearby()) {
-              this.beginAttack();
-            } else {
-              this.idle();
-            }
-          },
-          findPlayerNearby() {
-            // Fill this in, it depends on your game!
-          },
-          beginAttack() {
-            // This can do whatever you want it to
-          },
-          idle() {
-            // Here we just stand around and growl every once in a while until we see something
-          }
-        });
-        ```
-
-   * You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported:
-      * ```onmouseover``` ```onmouseout``` ```onmousemove``` ```onclick``` ```onmousedown``` ```onmouseout```
-      * ```ontouchstart``` ```ontouchmove``` ```ontouchend```
-      * ```ongazeenter``` ```ongazemove``` ```ongazeleave``` ```ongazeactivate```
-      * ```oncollision``` ```ontrigger```
-      * ```onobjectchange```
-      * ```oncreate``` ```onupdate```
-      * ```onloadstart``` ```onloadprogress``` ```onload```
 
 ## Can I customize the UI?
 
