@@ -79,7 +79,7 @@ let mything = room.createObject('object', { id: 'mything' });
 ## How many people can the server support at once?
 This isn't an easy question to answer, it's easier to just say what we've observed from having run the service for several years now.  
 
-Janus has for as long as I can remember run its server on an AWS t2.micro instance (1 vCPU, 1GB ram).  The server is quite stable, I can only think of a small handful of times it needed rebooting over the past 5 years.  Everything below applies to our experience running the service in that environment, but it is of course possible to run it in a more powerful environment and get better results.  I'll come back to that, though.
+Janus has for as long as I can remember run its server on an AWS t2.micro instance (1 vCPU, 1GB ram, baseline 0.06 Gbit/s bandwidth, burstable to 5.09 Gbit/s).  The server is quite stable, I can only think of a small handful of times it needed rebooting over the past 5 years.  Everything below applies to our experience running the service in that environment, but it is of course possible to run it in a more powerful environment and get better results.  I'll come back to that, though.
 
 Our most popular rooms have peaked at somewhere on the order of ~1500 users per day.  The server starts to have problems if more that about 40 people are in one room, due to the nature of how the pubsub networking layer works.
 
