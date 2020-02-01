@@ -1,23 +1,5 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
-## How do I use the component repository?
-   * Markup:
-
-        ```xml
-        <room require="water pushbutton slider">
-          <water js_id="ocean" />
-          <slider pos="1 2 3" min="0" max="1" name="opacity" onchange="room.objects['ocean'].opacity = this.value" />
-        </room>
-        ```
-
-   * Code:
-
-        ```javascript
-        room.require(['linesegments', 'labelset']).then(() => { 
-          ...
-        });
-        ```
-
 ## How do I define objects with custom behaviors?
 Register a custom element in a JS file:
 
@@ -55,7 +37,28 @@ You can also spawn them in scripts:
 ```javascript
 let mynewthing = room.createObject('mything', { pos: V(1,2,3), customattribute: 'hello' });
 ```
+## How do I use the component repository?
+   * Markup:
 
+        ```xml
+        <room require="water pushbutton slider">
+          <water js_id="ocean" />
+          <slider pos="1 2 3" min="0" max="1" name="opacity" onchange="room.objects['ocean'].opacity = this.value" />
+        </room>
+        ```
+
+   * Code:
+
+        ```javascript
+        room.require(['linesegments', 'labelset']).then(() => { 
+          ...
+        });
+        ```
+## What file formats are supported?
+   * objects: glTF, OBJ, STL, PLY, DAE, FBX, VRML
+   * images: JPG, PNG, GIF, SVG, BMP
+   * sounds: mp3, ogg, wav
+   * video: mp4, webm
 
 ## How do I make custom geometry?
 
@@ -68,13 +71,17 @@ let mything = room.createObject('object', { id: 'mything' });
 ```
 
 ## How do I set the default avatar for my room?
-## What file formats are supported?
-   * objects: glTF, OBJ, STL, PLY, DAE, FBX, VRML
-   * images: JPG, PNG, GIF, SVG, BMP
-   * sounds: mp3, ogg, wav
-   * video: mp4, webm
+
 ## Can I run my own presence server?
-   * Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
+Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
+
+You can override which server your room users by using the ```server="my.host.name"``` parameter.  You can also override the port with ```port="12345"```, and the network sync rate with ```rate="50"``` (default is 200ms, or 5 syncs per second)
+
+```xml
+<room server="my.host.name" port="12345" rate="50">
+  ...
+</room>
+```
 
 ## How many people can the server support at once?
 This isn't an easy question to answer, it's easier to just say what we've observed from having run the service for several years now.  
