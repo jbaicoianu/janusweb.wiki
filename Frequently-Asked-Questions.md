@@ -6,7 +6,7 @@ This is a place to ask any questions you might have as you're learning to build 
         ```xml
         <room require="water pushbutton slider">
           <water js_id="ocean" />
-          <slider pos="1 2 3" min="0" max="256" name="opacity" onchange="room.objects['ocean'].opacity = this.value" />
+          <slider pos="1 2 3" min="0" max="1" name="opacity" onchange="room.objects['ocean'].opacity = this.value" />
         </room>
         ```
 
