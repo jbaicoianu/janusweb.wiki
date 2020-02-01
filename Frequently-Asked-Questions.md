@@ -75,7 +75,7 @@ let mything = room.createObject('object', { id: 'mything' });
 ## Can I run my own presence server?
 Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
 
-You can override which server your room users by using the ```server="my.host.name"``` parameter.  You can also override the port with ```port="12345"```, and the network sync rate with ```rate="50"``` (default is 200ms, or 5 syncs per second)
+You can override which server your room uses by using the ```server="my.host.name"``` parameter.  You can also override the port with ```port="12345"```, and the network sync rate with ```rate="50"``` (default is 200ms, or 5 syncs per second)
 
 ```xml
 <room server="my.host.name" port="12345" rate="50">
