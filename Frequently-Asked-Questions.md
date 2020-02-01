@@ -75,6 +75,27 @@ let mything = room.createObject('object', { id: 'mything' });
    * video: mp4, webm
 ## Can I run my own presence server?
    * Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
+
+## How many people can the server support at once?
+This isn't an easy question to answer, it's easier to just say what we've observed from having run the service for several years now.  
+
+Janus has for as long as I can remember run its server on an AWS t2.micro instance (1 vCPU, 1GB ram).  The server is quite stable, I can only think of a small handful of times it needed rebooting over the past 5 years.  Everything below applies to that environment, and using a larger server should help extend the useable capacity.
+
+Our most popular rooms have peaked at somewhere on the order of ~1500 users per day.  The server starts to have problems if more that about 40 people are in one room, due to the nature of how the pubsub networking layer works.
+
+When users load a room, we connect to the presence server that's being used for that room (we provide a default, but anyone can override per-room), and subscribe to a message channel associated with the URL of that room.  From then on, the server will relay any of our presence packets to anyone else who's subscribed, and will send us all of the packets from each of those users as they come in.
+
+This means that within a room, the traffic scales at a rate of ```b = p * (n - 1)^2``` - where ```n``` is the number of users, ```p``` is average byte rate per second of presence packets for each user, and ```b``` is the total bandwidth needed by the server to perform that type of syncing.  So for 2 users, 10 users, even 20 users that's not too bad, but once you start hitting 30, 40, or 50+ users in the room, the bandwidth and memory requirements start to balloon fast enough that the t2.micro instance can't keep up.
+
+Larger AWS instances would help with memory and available network bandwidth, and I'd expect the server software to be able to scale to somewhere in the 150+ range with that change alone.  However, then you're starting to run into another set of limits: single-core capacity, and client rendering.
+
+The presence server is a single threaded application, so while it would benefit from more memory and faster bandwidth, there's still a cap on how many packets one server instance can process per second.  There is some experimental code where you can configure your presence server to run in a cluster, which uses a redis backend to communicate and synchronize state across any number of presence servers.  Using this configuration, you could run multiple copies of the presence server software on your server (one per CPU core), or you could even expand this to have multiple server instances all running multiple cores worth of presence servers, and the redis backend would keep them all in sync with each other, allowing you to scale well past the limits of a single server.
+
+However, while that functionality exists, it hasn't seen anywhere near the type of real-world use that the single-threaded codepath has.  We know that the cluster mode works in basic testing, but the nature of these sorts of things is that scaling them is a matter of running it until you find a new limit, and then fixing the problem or designing around it for your use case.
+
+That being said, we were able to serve everyone's needs, hundreds of thousands of users navigating tens of thousands of worlds over 6 years, from the cheapest instance AWS has to offer and only rarely had this kind of issue.  If you're ever using JanusWeb in a scenario where you need to unlock more scale, please do let me know :)
+
+
 ## How do I add interactive elements to my room?
    * The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
 
