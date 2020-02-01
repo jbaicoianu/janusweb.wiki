@@ -82,10 +82,14 @@ You can also respond to any of the custom elements that your element might emit 
 ```
 Or in code:
 ```javascript
-let newMonster = room.createObject('monster', { pos: V(Math.random() * 20, 0, Math.random() * 20) });
+let monster = room.createObject('monster', {
+  pos: V(Math.random() * 20, 0, Math.random() * 20)
+});
 // Somewhere in my application, I keep a list of monsters and who their friends are
 // So if a monster starts to attack I can call his friends over to help out
-newMonster.addEventListener('beginattack', (ev) => alertMonsterFriends(newMonster, newMonster.attacking));
+monster.addEventListener('beginattack', (ev) => {
+  alertMonsterFriends(monster, monster.attacking)
+});
 ```
 
 
