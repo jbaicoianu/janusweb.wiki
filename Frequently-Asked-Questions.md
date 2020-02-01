@@ -47,8 +47,23 @@ This is a place to ask any questions you might have as you're learning to build 
 
 * How do I set the default avatar for my room?
 * What file formats are supported?
+   * objects: glTF, OBJ, STL, PLY, DAE, FBX, VRML
+   * images: JPG, PNG, GIF, SVG, BMP
+   * sounds: mp3, ogg, wav
+   * video: mp4, webm
 * Can I run my own presence server?
+   * Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
 * How do I add interactive elements to my room?
+   * The recommended way to add interactivity is to define custom elements which represent various entities in your world.
+   * You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported:
+      * ```onmouseover``` ```onmouseout``` ```onmousemove``` ```onclick``` ```onmousedown``` ```onmouseout```
+      * ```ontouchstart``` ```ontouchmove``` ```ontouchend```
+      * ```ongazeenter``` ```ongazemove``` ```ongazeleave``` ```ongazeactivate```
+      * ```oncollision``` ```ontrigger```
+      * ```onobjectchange```
+      * ```oncreate``` ```onupdate```
+      * ```onloadstart``` ```onloadprogress``` ```onload```
+
 * Can I customize the UI?
 * How do I sync room changes across the network?
 * Can I generate custom rooms using code instead of markup?
