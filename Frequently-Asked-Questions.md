@@ -162,10 +162,43 @@ That being said, we were able to serve everyone's needs, hundreds of thousands o
 By default, only the player's position is synced over the network each frame.  If your script makes any changes to objects in the world, or spawns new objects, it can set ```sync="true"``` on the object which will cause the client to send the change over the network to the presence server, where it is duplicated out to everyone else.
 
 ```javascript
-let ball = room.createObject('object', { id: 'sphere', pos: V(player.pos), vel: V(0,0,-5), scale: V(.2), sync: true });
+let ball = room.createObject('object', {
+  id: 'sphere',
+  pos: V(player.pos),
+  vel: V(0,0,-5),
+  scale: V(.2),
+  sync: true
+});
 ```
+In dev builds there is also an ```autosync="true"``` parameter which will continuously sync the object over the network, eg, so that physically-simulated objects get synced every frame.  Use ```autosync="true"``` instead of ```sync="true"```` to enable this behavior.  This will be available in the next release after 1.5.2.
 
 ## Can I generate custom rooms using code instead of markup?
+Absolutely!  There are several ways.
+
+The one I prefer is to just define your application so that it all lives inside of one custom element.  For example, we once built a client for the blockchain-based virtual world Decentraland, where you could pull in the whole Decentraland parcel system as an object in your world using the ```<dcl>``` tag.  This custom element would then make a number of API calls to fetch data, and use ```.createObject()``` to spawn whatever it needed to represent that data.  Roughly, that looks something like this:
+
+```javascript
+room.registerElement('dcl', {
+  create() {
+    fetch('https://api.decentraland.org/v1/parcels')
+      .then(res => res.json())
+      .then(json => this.createParcels(json));
+  },
+  createParcels(json) {
+    if (json.ok) {
+      json.data.estates.forEach(estate => {
+        this.estates[estate.id] = this.createObject('dcl-estate', { estatedata: estate });
+      });
+  }
+});
+room.registerElement('dcl-estate', {
+  estatedata: null,
+  create() {
+    // Do whatever is needed to represent this estate, using the data provided in this.estatedata
+  }
+});
+```
+
 
 ## How do I use edit mode?
 
