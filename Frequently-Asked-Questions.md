@@ -50,6 +50,13 @@ Then pull it into your room as many times as you need:
 </fireboxroom>
 ```
 
+You can also spawn them in scripts:
+
+```javascript
+let mynewthing = room.createObject('mything', { pos: V(1,2,3), customattribute: 'hello' });
+```
+
+
 ## How do I make custom geometry?
 
 ```javascript
