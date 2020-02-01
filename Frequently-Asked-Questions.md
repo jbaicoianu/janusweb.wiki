@@ -81,7 +81,7 @@ This isn't an easy question to answer, it's easier to just say what we've observ
 
 Janus has for as long as I can remember run its server on an AWS t2.micro instance (1 vCPU, 1GB ram, baseline 0.06 Gbit/s bandwidth, burstable to ~5 Gbit/s).  The server is quite stable, I can only think of a small handful of times it needed rebooting over the past 5 years.  Everything below applies to our experience running the service in that environment, but it is of course possible to run it in a more powerful environment and get better results.  I'll come back to that, though.
 
-Our most popular rooms have peaked at somewhere on the order of ~1500 users per day.  The server starts to have problems if more that about 40 people are in one room, due to the nature of how the pubsub networking layer works.
+Our most popular rooms have peaked at somewhere on the order of ~1500 users per day.  The server starts to have problems if more than about 40 people are in one room, due to the nature of how the pubsub networking layer works.
 
 When users load a room, we connect to the presence server that's being used for that room (we provide a default, but anyone can override per-room), and subscribe to a message channel associated with the URL of that room.  From then on, the server will relay any of our presence packets to anyone else who's subscribed, and will send us all of the packets from each of those users as they come in.
 
