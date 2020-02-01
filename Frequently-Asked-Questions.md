@@ -175,6 +175,7 @@ In dev builds there is also an ```autosync="true"``` parameter which will contin
 ## Can I generate custom rooms using code instead of markup?
 Absolutely!  There are several ways.
 
+### Custom element
 The one I prefer is to just define your application so that it all lives inside of one custom element.  For example, we once built a client for the blockchain-based virtual world Decentraland, where you could pull in the whole Decentraland parcel system as an object in your world using the ```<dcl>``` tag.  This custom element would then make a number of API calls to fetch data, and use ```.createObject()``` to spawn whatever it needed to represent that data.  Roughly, that looks something like this:
 
 ```javascript
@@ -198,6 +199,19 @@ room.registerElement('dcl-estate', {
   }
 });
 ```
+
+### Generated room script (server side)
+Some of our users in the past have done some very interesting experiments generating Janus markup on the server side.  You can use whatever logic and data sources to generate a room that's as complex as you want it to be, and you can use links between those worlds to create a whole self-contained ecosystem of your own.  Some people have hosted Janus worlds in MediaWiki, so that wiki edits get automatically translated into changes in the 3d world.  The possibilities of this technique are incredibly powerful, but vastly underexplored.
+
+## Generated room script (client side)
+It's also possible to generate a markup string on the client side, and load the room directly from that.  This is a bit hacky, but it's certainly possible if you want things to be self contained.
+
+```javascript
+// This string could be generated from a template, via string concatenation, fetched from a URL, or anything else
+let myroomsource = "<fireboxroom><room><object id="sphere" /></room></fireboxroom>;
+janus.loadFromSource(myroomsource);
+```
+
 
 
 ## How do I use edit mode?
