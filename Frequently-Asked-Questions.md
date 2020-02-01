@@ -1,11 +1,30 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
 * How do I use the component repository?
-  * Markup: ```<room require="water pushbutton slider">```
-  * Code: ```room.require(['linesegments', 'labelset']).then(() => { ... });```
+  * Markup:
+
+        <room require="water pushbutton slider">
+
+  * Code:
+
+        room.require(['linesegments', 'labelset']).then(() => { ... });
+
 * How do I define objects with custom behaviors?
-  * Register a custom element: ```room.registerElement('mything', { create: function() { ... }, update(dt) { ... });```
+  * Register a custom element:
+
+        room.registerElement('mything', {
+          create: function() { ... },
+          update(dt) { ... }
+        );
+
 * How do I make custom geometry?
+
+        let geometry = new THREE.BufferGeometry();
+        let material = new THREE.MeshPhongMaterial({color: 0x00ff00});
+        let mesh = new THREE.Mesh(geometry, material);
+        room.loadNewAsset('object', { id: 'mything', object: mesh });
+        let mything = room.createObject('object', { id: 'mything' });
+
 * How do I set the default avatar for my room?
 * What file formats are supported?
 * Can I run my own presence server?
