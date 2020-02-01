@@ -203,8 +203,11 @@ room.registerElement('dcl-estate', {
 ### Generated room script (server side)
 Some of our users in the past have done some very interesting experiments generating Janus markup on the server side.  You can use whatever logic and data sources to generate a room that's as complex as you want it to be, and you can use links between those worlds to create a whole self-contained ecosystem of your own.  Some people have hosted Janus worlds in MediaWiki, so that wiki edits get automatically translated into changes in the 3d world.  The possibilities of this technique are incredibly powerful, but vastly underexplored.
 
-## Generated room script (client side)
+### Generated room script (client side)
 It's also possible to generate a markup string on the client side, and load the room directly from that.  This is a bit hacky, but it's certainly possible if you want things to be self contained.
+
+### Translator script
+JanusWeb also has support for custom site translators, which can turn a URL hosted on an external site into a series of virtual rooms, without needing to place markup on those sites.  The most fully-built-out translator we have in JanusWeb is the [Reddit translator](https://github.com/jbaicoianu/janusweb/blob/master/scripts/translators/reddit.js), which can take any URL for a subreddit, eg (https://reddit.com/r/popular), and instead of rendering the 2d site we make an XHR request to Reddit's JSON API, then use the data it returns to automatically generate a virtual world that represents the latest state of that subreddit.
 
 ```javascript
 // This string could be generated from a template, via string concatenation, fetched from a URL, or anything else
