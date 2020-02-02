@@ -86,7 +86,7 @@ You can also respond to any of the custom elements that your element might emit 
 ```xml
 <fireboxroom>
   <assets>
-    <assetscript src="mything.js"/>
+    <assetscript src="monster.js"/>
     <assetsound id="rawr" src="rawr.ogg"/>
     <assetsound id="blargh" src="blargh.ogg"/>
   </assets>
