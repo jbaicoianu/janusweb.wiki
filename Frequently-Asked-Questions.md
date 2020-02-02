@@ -268,3 +268,7 @@ JanusWeb also has support for custom site translators, which can turn a URL host
 
 ## Can I render different views of the same scene, eg, to make a top-down minimap?
 
+## What do I need to know about collisions?
+
+## How do I add physical forces to my objects, and what kind of physical forces are supported?
+
