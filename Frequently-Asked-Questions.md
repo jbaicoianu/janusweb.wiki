@@ -56,7 +56,7 @@ You can then add as many ```<monster>``` objects to your markup as you'd like:
 ```xml
 <fireboxroom>
   <assets>
-    <assetscript src="mything.js"/>
+    <assetscript src="monster.js"/>
   </assets>
   <room>
     <monster pos="-1 0 0" monstername="Fred" />
