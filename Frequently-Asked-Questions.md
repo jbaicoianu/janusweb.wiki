@@ -1,5 +1,18 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
+## How do I embed JanusWeb in my page?
+The easiest way to do this is to pull in our hosted JS file and then use a ```<janus-viewer>``` element.
+```html
+<html>
+ <body>
+  <script src="https://web.janusvr.com/janusweb.js"></script>
+  <janus-viewer>
+    ...your room code here...
+  </janus-viewer>
+ </body>
+</html>
+```
+
 ## How do I add interactive elements to my room?
 The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
 
