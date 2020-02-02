@@ -270,5 +270,4 @@ JanusWeb also has support for custom site translators, which can turn a URL host
 
 ## What do I need to know about collisions?
 
-## How do I add physical forces to my objects, and what kind of physical forces are supported?
-
+## How do I add physical forces to my objects?
