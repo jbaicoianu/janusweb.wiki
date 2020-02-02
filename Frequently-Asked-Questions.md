@@ -12,6 +12,7 @@ The easiest way to do this is to pull in our hosted JS file and then use a ```<j
  </body>
 </html>
 ```
+You can also self-host your own version of JanusWeb if you want to change any of the default settings.  Refer to the README for build instructions.
 
 ## How do I add interactive elements to my room?
 The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
