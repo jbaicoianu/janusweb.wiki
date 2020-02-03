@@ -42,8 +42,9 @@ You can also self-host your own version of JanusWeb if you want to change any of
 ## Can I customize the client UI?
 Yes, the JanusWeb UI is completely customizable, config-driven, and is built with a set of predefined custom element HTML UI elements like navigation, chat, inventory, and more.  You can style these components by overriding their styles in a custom CSS file, or you can define new custom elements which can be slotted into the UI as needed.
 
-The included UI is mostly built using Elation's included UI elements.  These could do with improved documentation and example of how to use them, but for now you can find a list of available components in the [Elation Elements submodule of the Elation repository](https://github.com/jbaicoianu/elation/tree/master/components/elements/scripts/ui)
+The included UI is mostly built using Elation's included UI elements.  These could do with improved documentation and example of how to use them, but for now you can find a list of available components in the [Elation Elements submodule](https://github.com/jbaicoianu/elation/tree/master/components/elements/scripts/ui) of Elation's GitHub repository.
 
+If you only need the UI to appear for 2D monitors and don't need any of those UI elements to be available in VR mode, then you could likely build your UI using any other UI toolkit you'd like (React, etc).  However, one of the primary advantages of using Elation Elements is that every custom element which extends the base Elation Element class can be rendered to a texture, which can then be used in the 3d world.  This makes it possible to do things like have an inventory UI component that can be mapped to an in-game tablet, or bring settings menus into VR.
 
 # Room Building
 
