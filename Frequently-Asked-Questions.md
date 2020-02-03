@@ -111,7 +111,7 @@ monster.addEventListener('beginattack', (ev) => {
 ## What is the component repository, and how do I use it?
 JanusWeb has built-in support for an NPM-like package repository which offers up a library of custom elements and their dependencies.  The default client is configured to load a default list of components, most of which are provided in the [Janus Custom Elements repository](https://github.com/jbaicoianu/janus-custom-components).  These include things like scenery (water, procedural trees/forests, etc), utility objects (instancedobjects, linesegments, labelsets), objects that work with certain types of media (recordplayer, tapedeck, projector), and more.
 
-You can call these predefined elements into your page on the fly using either ```<room require="...">``` or ```room.require(...)```, then you can use them in your room as if they were any other built-in object type.
+You can call these predefined elements into your page on the fly using either markup ```<room require="...">``` or code ```room.require(...)```, then you can use them in your room as if they were any other built-in object type.
 
    * Markup:
 
