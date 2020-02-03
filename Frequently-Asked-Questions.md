@@ -4,6 +4,7 @@ This is a place to ask any questions you might have as you're learning to build 
   * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
   * [Can I customize the client UI?](#can-i-customize-the-client-ui)
 * [Room Building](#room-building)
+  * [How do I build a room?](#how-do-i-build-a-room)
   * [How do I add interactive elements to my room?](#how-do-i-add-interactive-elements-to-my-room)
   * [What is the component repository, and how do I use it?](#what-is-the-component-repository-and-how-do-i-use-it)
 
@@ -47,6 +48,13 @@ The included UI is mostly built using Elation's included UI elements.  These cou
 If you only need the UI to appear for 2D monitors and don't need any of those UI elements to be available in VR mode, then you could likely build your UI using any other UI toolkit you'd like (React, etc).  However, one of the primary advantages of using Elation Elements is that every custom element which extends the base Elation Element class can be rendered to a texture, which can then be used in the 3d world.  This makes it possible to do things like have an inventory UI component that can be mapped to an in-game tablet, or bring settings menus into VR.
 
 # Room Building
+
+## How do I build a room?
+There are several ways to build a room in JanusWeb, depending on what you are building.  At its core, Janus rooms are a hierarchy of objects with various properties.  The room itself is represented by an object, and all the objects contained within that room are represented as child objects of various types.  These objects can in turn contain any number of objects, allowing you to define nested coordinate spaces in whatever configuration you need for your use case.
+
+This object hierarchy can exist entirely in memory - for example, in the case of a scene that is generated entirely by a JS script, or in a sandbox room with multiple people editing - but generally it is loaded from markup, hosted in an HTML file that can be hosted anywhere you would normally host a website.  You can write this markup yourself by hand if you feel comfortable with that, or you can use the client's built-in editing tools to build the room, and then save the markup from the "view source" window.  You can also export the entire scene directly to glTF.
+
+For more info on Janus markup, refer to the [JanusVR Build Documentation](https://janusvr.com/docs/build/introtojml/index.html).
 
 ## How do I add interactive elements to my room?
 The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
