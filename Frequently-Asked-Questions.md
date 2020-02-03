@@ -172,6 +172,12 @@ You can override which server your room uses by using the ```server="my.host.nam
 </room>
 ```
 
+#### SSL
+Please note, due to browser security restrictions, you almost certainly want to be running your presence server with a valid SSL certificate signed by a trusted authority.  Browsers have moved lately to block "powerful features" like WebXR from being used on HTTP sites, citing concerns that HTTP might allow bad actors to "hijack your senses" and cause lasting physical and mental damage to users.
+
+What this means for you is that, if you're hosting Janus content on your own servers and want your users to be able to use the content in VR or AR, you're going to need to ensure that the content is hosted on HTTPS.  This means your presence server must also be set up to use SSL, and your client must be configured to connect via a wss:// port.  Setting this up is a non-trivial task which varies based on your own hosting situation, so it's outside the scope of this document, but the two recommended free solutions are to use Lets Encrypt to get a free certificate then configure your presence server to use those certs, or to use a service like https://ngrok.com which acts as a public SSL tunnel to your private servers.  If you're using a cloud provider they may offer their own certificate service, and if you've purchased or plan to purchase a commercial SSL certificate, you can use those as well.
+
+
 ## How many people can the server support at once?
 This isn't an easy question to answer, it's easier to just say what we've observed from having run the service for several years now.  
 
@@ -190,11 +196,6 @@ The presence server is a single threaded application, so while it would benefit 
 However, while that functionality exists, it hasn't seen anywhere near the type of real-world use that the single-threaded codepath has.  We know that the cluster mode works in basic testing, but the nature of these sorts of things is that scaling them is a matter of running it until you find a new limit, and then fixing the problem or designing around it for your use case.
 
 That being said, we were able to serve everyone's needs, hundreds of thousands of users navigating tens of thousands of worlds over 6 years, from the cheapest instance AWS has to offer and only rarely had this kind of issue.  If you're ever using JanusWeb in a scenario where you need to unlock more scale, please do let me know :)
-
-#### SSL
-Please note, due to browser security restrictions, you almost certainly want to be running your presence server with a valid SSL certificate signed by a trusted authority.  Browsers have moved lately to block "powerful features" like WebXR from being used on HTTP sites, citing concerns that HTTP might allow bad actors to "hijack your senses" and cause lasting physical and mental damage to users.
-
-What this means for you is that, if you're hosting Janus content on your own servers and want your users to be able to use the content in VR or AR, you're going to need to ensure that the content is hosted on HTTPS.  This means your presence server must also be set up to use SSL, and your client must be configured to connect via a wss:// URL.  Setting this up is a non-trivial task which varies based on your own hosting situation, so it's outside the scope of this document, but the two recommended free solutions are to use Lets Encrypt to get a free certificate then configure your presence server to use those certs, or to use a service which acts as a public SSL tunnel to your private servers.
 
 ## Can I customize the UI?
 
