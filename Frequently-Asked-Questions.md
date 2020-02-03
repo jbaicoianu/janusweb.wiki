@@ -38,6 +38,23 @@ The easiest way to do this is to pull in our hosted JS file and then use a ```<j
  </body>
 </html>
 ```
+
+The following attributes are supported:
+
+| Name           | Description                                             | Default |
+| -------------- | ------------------------------------------------------- | ---- |
+| fullscreen     | Should the renderer take up the whole size of the page? | true |
+| autostart      | Launch experience without requiring user interaction    | true |
+| src            | URL to load for first room                              | current page URL |
+| homepage       | URL to take user to when they hit "home" button         | same as src |
+| width          | Width of render canvas if not fullscreen                | 640  |
+| height         | Height of render canvas if not fullscreen               | 480  |
+| corsproxy      | URL to an alternate CORS proxy server                   |      |
+| networking     | Enable networking                                       | true |
+| avatarsrc      | URL for an alternative avatar descriptor                |      |
+| shownavigation | Show the default JanusWeb UI                            | true |
+
+
 You can also self-host your own version of JanusWeb if you want to change any of the default settings.  Refer to the README for build instructions.
 
 ## Can I customize the client UI?
