@@ -1,5 +1,9 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
+* [Client](#Client)
+  * [How do I embed JanusWeb in my page?](#how-do-I-embed-JanusWeb-in-mypage)
+
+# Client
 ## How do I embed JanusWeb in my page?
 The easiest way to do this is to pull in our hosted JS file and then use a ```<janus-viewer>``` element.
 ```html
