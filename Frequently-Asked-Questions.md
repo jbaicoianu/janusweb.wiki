@@ -55,7 +55,7 @@ This object hierarchy can exist entirely in memory - for example, in the case of
 
 For more info on Janus markup, refer to the [JanusVR Build Documentation](https://janusvr.com/docs/build/introtojml/index.html).
 
-The client's built-in edit mode also lets you build your scene by dragging and dropping 3d models, images, sounds, and videos from your local hard drive, from remote websites, or from JanusWeb's inventory.  When an object is selected in edit mode, the following controls are enabled:
+The client's built-in edit mode lets you build your scene by dragging and dropping 3d models, images, sounds, and videos from your local hard drive, from remote websites, or from JanusWeb's inventory.  When an object is selected in edit mode, the following controls are enabled:
 
 * ```right click```: select object, or cancel current selection
 * ```left click```: place object or accept current edit
