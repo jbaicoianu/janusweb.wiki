@@ -3,10 +3,14 @@ This is a place to ask any questions you might have as you're learning to build 
 * [Client](#Client)
   * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
   * [How do I add interactive elements to my room?](#how-do-i-add-interactive-elements-to-my-room)
-  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
-  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
-  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
-  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
+  * [What is the component repository, and how do I use it?](#what-is-the-component-repository-and-how-do-i-use-it)
+
+  * [What file formats are supported?](#what-file-formats-are-supported)
+  * [How do I make custom geometry?](#how-do-i-make-custom-geometry)
+  * [How do I set the default avatar for my room?](#how-do-i-set-the-default-avatar-for-my-room)
+* [Server](#server)
+  * [Can I run my own presence server?](#can-i-run-my-own-presence-server)
+  * [
 
 # Client
 ## How do I embed JanusWeb in my page?
@@ -168,61 +172,6 @@ room.registerElement('triangle', {
   }
 });
 ```
-
-## How do I set the default avatar for my room?
-
-## Can I run my own presence server?
-Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
-
-You can override which server your room uses by using the ```server="my.host.name"``` parameter.  You can also override the port with ```port="12345"```, and the network sync rate with ```rate="50"``` (default is 200ms, or 5 syncs per second)
-
-```xml
-<room server="my.host.name" port="12345" rate="50">
-  ...
-</room>
-```
-
-#### SSL
-Please note, due to browser security restrictions, you almost certainly want to be running your presence server with a valid SSL certificate signed by a trusted authority.  Browsers have moved lately to block "powerful features" like WebXR from being used on HTTP sites, citing concerns that HTTP might allow bad actors to "hijack your senses" and cause lasting physical and mental damage to users.
-
-What this means for you is that, if you're hosting Janus content on your own servers and want your users to be able to use the content in VR or AR, you're going to need to ensure that the content is hosted on HTTPS.  This means your presence server must also be set up to use SSL, and your client must be configured to connect via a wss:// port.  Setting this up is a non-trivial task which varies based on your own hosting situation, so it's outside the scope of this document, but the two recommended free solutions are to use Lets Encrypt to get a free certificate then configure your presence server to use those certs, or to use a service like https://ngrok.com which acts as a public SSL tunnel to your private servers.  If you're using a cloud provider they may offer their own certificate service, and if you've purchased or plan to purchase a commercial SSL certificate, you can use those as well.
-
-
-## How many people can the server support at once?
-This isn't an easy question to answer, it's easier to just say what we've observed from having run the service for several years now.  
-
-Janus has for as long as I can remember run its server on an AWS t2.micro instance (1 vCPU, 1GB ram, baseline 0.06 Gbit/s bandwidth, burstable to ~5 Gbit/s).  The server is quite stable, I can only think of a small handful of times it needed rebooting over the past 5 years.  Everything below applies to our experience running the service in that environment, but it is of course possible to run it in a more powerful environment and get better results.  I'll come back to that, though.
-
-Our most popular rooms have peaked at somewhere on the order of ~1500 users per day.  The server starts to have problems if more than about 40 people are in one room, due to the nature of how the pubsub networking layer works.
-
-When users load a room, we connect to the presence server that's being used for that room (we provide a default, but anyone can override per-room), and subscribe to a message channel associated with the URL of that room.  From then on, the server will relay any of our presence packets to anyone else who's subscribed, and will send us all of the packets from each of those users as they come in.
-
-This means that within a room, the traffic scales at a rate of ```b = p * (n - 1)^2``` - where ```n``` is the number of users, ```p``` is average byte rate per second of presence packets for each user, and ```b``` is the total bandwidth needed by the server to perform that type of syncing.  So for 2 users, 10 users, even 20 users that's not too bad, but once you start hitting 30, 40, or 50+ users in the room, the bandwidth and memory requirements start to balloon fast enough that the t2.micro instance can't keep up.
-
-Larger AWS instances would help with memory and available network bandwidth, and I'd expect the server software to be able to scale to somewhere in the 150+ range with that change alone.  However, then you're starting to run into another set of limits: single-core capacity, and client rendering.
-
-The presence server is a single threaded application, so while it would benefit from more memory and faster bandwidth, there's still a cap on how many packets one server instance can process per second.  There is some experimental code where you can configure your presence server to run in a cluster, which uses a redis backend to communicate and synchronize state across any number of presence servers.  Using this configuration, you could run multiple copies of the presence server software on your server (one per CPU core), or you could even expand this to have multiple server instances all running multiple cores worth of presence servers, and the redis backend would keep them all in sync with each other, allowing you to scale well past the limits of a single server.
-
-However, while that functionality exists, it hasn't seen anywhere near the type of real-world use that the single-threaded codepath has.  We know that the cluster mode works in basic testing, but the nature of these sorts of things is that scaling them is a matter of running it until you find a new limit, and then fixing the problem or designing around it for your use case.
-
-That being said, we were able to serve everyone's needs, hundreds of thousands of users navigating tens of thousands of worlds over 6 years, from the cheapest instance AWS has to offer and only rarely had this kind of issue.  If you're ever using JanusWeb in a scenario where you need to unlock more scale, please do let me know :)
-
-## Can I customize the UI?
-
-## How do I sync room changes across the network?
-By default, only the player's position is synced over the network each frame.  If your script makes any changes to objects in the world, or spawns new objects, it can set ```sync="true"``` on the object which will cause the client to send the change over the network to the presence server, where it is duplicated out to everyone else.
-
-```javascript
-let ball = room.createObject('object', {
-  id: 'sphere',
-  pos: V(player.pos),
-  vel: V(0,0,-5),
-  scale: V(.2),
-  sync: true
-});
-```
-In dev builds there is also an ```autosync="true"``` parameter which will continuously sync the object over the network, eg, so that physically-simulated objects get synced every frame.  Use ```autosync="true"``` instead of ```sync="true"```` to enable this behavior.  This will be available in the next release after 1.5.2.
-
 ## Can I generate rooms using code instead of markup?
 Absolutely!  There are several ways.
 
@@ -279,6 +228,7 @@ JanusWeb also has support for custom site translators, which can turn a URL host
 
 ## How do I make my room load faster?
 
+
 ## Can I attach objects to the player?
 
 ## Can I control the camera?
@@ -287,5 +237,58 @@ JanusWeb also has support for custom site translators, which can turn a URL host
 
 ## What do I need to know about collisions?
 
-
 ## How do I add physical forces to my objects?
+
+## How do I set the default avatar for my room?
+
+# Server
+## Can I run my own presence server?
+Yes, and we encourage you to do so!  The default presence server is community-run and can only support 20-30 people in a room before it starts reaching its limits.  If you're planning on hosting worlds and expect to get a lot of traffic, we recommend you set up your own server.  You can also add custom behavior to your server, see https://github.com/janusvr/janus-server for more details
+
+You can override which server your room uses by using the ```server="my.host.name"``` parameter.  You can also override the port with ```port="12345"```, and the network sync rate with ```rate="50"``` (default is 200ms, or 5 syncs per second)
+
+```xml
+<room server="my.host.name" port="12345" rate="50">
+  ...
+</room>
+```
+
+#### SSL
+Please note, due to browser security restrictions, you almost certainly want to be running your presence server with a valid SSL certificate signed by a trusted authority.  Browsers have moved lately to block "powerful features" like WebXR from being used on HTTP sites, citing concerns that HTTP might allow bad actors to "hijack your senses" and cause lasting physical and mental damage to users.
+
+What this means for you is that, if you're hosting Janus content on your own servers and want your users to be able to use the content in VR or AR, you're going to need to ensure that the content is hosted on HTTPS.  This means your presence server must also be set up to use SSL, and your client must be configured to connect via a wss:// port.  Setting this up is a non-trivial task which varies based on your own hosting situation, so it's outside the scope of this document, but the two recommended free solutions are to use Lets Encrypt to get a free certificate then configure your presence server to use those certs, or to use a service like https://ngrok.com which acts as a public SSL tunnel to your private servers.  If you're using a cloud provider they may offer their own certificate service, and if you've purchased or plan to purchase a commercial SSL certificate, you can use those as well.
+
+
+## How many people can the server support at once?
+This isn't an easy question to answer, it's easier to just say what we've observed from having run the service for several years now.  
+
+Janus has for as long as I can remember run its server on an AWS t2.micro instance (1 vCPU, 1GB ram, baseline 0.06 Gbit/s bandwidth, burstable to ~5 Gbit/s).  The server is quite stable, I can only think of a small handful of times it needed rebooting over the past 5 years.  Everything below applies to our experience running the service in that environment, but it is of course possible to run it in a more powerful environment and get better results.  I'll come back to that, though.
+
+Our most popular rooms have peaked at somewhere on the order of ~1500 users per day.  The server starts to have problems if more than about 40 people are in one room, due to the nature of how the pubsub networking layer works.
+
+When users load a room, we connect to the presence server that's being used for that room (we provide a default, but anyone can override per-room), and subscribe to a message channel associated with the URL of that room.  From then on, the server will relay any of our presence packets to anyone else who's subscribed, and will send us all of the packets from each of those users as they come in.
+
+This means that within a room, the traffic scales at a rate of ```b = p * (n - 1)^2``` - where ```n``` is the number of users, ```p``` is average byte rate per second of presence packets for each user, and ```b``` is the total bandwidth needed by the server to perform that type of syncing.  So for 2 users, 10 users, even 20 users that's not too bad, but once you start hitting 30, 40, or 50+ users in the room, the bandwidth and memory requirements start to balloon fast enough that the t2.micro instance can't keep up.
+
+Larger AWS instances would help with memory and available network bandwidth, and I'd expect the server software to be able to scale to somewhere in the 150+ range with that change alone.  However, then you're starting to run into another set of limits: single-core capacity, and client rendering.
+
+The presence server is a single threaded application, so while it would benefit from more memory and faster bandwidth, there's still a cap on how many packets one server instance can process per second.  There is some experimental code where you can configure your presence server to run in a cluster, which uses a redis backend to communicate and synchronize state across any number of presence servers.  Using this configuration, you could run multiple copies of the presence server software on your server (one per CPU core), or you could even expand this to have multiple server instances all running multiple cores worth of presence servers, and the redis backend would keep them all in sync with each other, allowing you to scale well past the limits of a single server.
+
+However, while that functionality exists, it hasn't seen anywhere near the type of real-world use that the single-threaded codepath has.  We know that the cluster mode works in basic testing, but the nature of these sorts of things is that scaling them is a matter of running it until you find a new limit, and then fixing the problem or designing around it for your use case.
+
+That being said, we were able to serve everyone's needs, hundreds of thousands of users navigating tens of thousands of worlds over 6 years, from the cheapest instance AWS has to offer and only rarely had this kind of issue.  If you're ever using JanusWeb in a scenario where you need to unlock more scale, please do let me know :)
+
+## How do I sync room changes across the network?
+By default, only the player's position is synced over the network each frame.  If your script makes any changes to objects in the world, or spawns new objects, it can set ```sync="true"``` on the object which will cause the client to send the change over the network to the presence server, where it is duplicated out to everyone else.
+
+```javascript
+let ball = room.createObject('object', {
+  id: 'sphere',
+  pos: V(player.pos),
+  vel: V(0,0,-5),
+  scale: V(.2),
+  sync: true
+});
+```
+In dev builds there is also an ```autosync="true"``` parameter which will continuously sync the object over the network, eg, so that physically-simulated objects get synced every frame.  Use ```autosync="true"``` instead of ```sync="true"```` to enable this behavior.  This will be available in the next release after 1.5.2.
+
