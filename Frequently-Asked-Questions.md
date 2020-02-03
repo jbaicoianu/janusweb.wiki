@@ -74,7 +74,7 @@ let newMonster = room.createObject('monster', {
 ```
 
 You can also add event listeners to existing objects to add custom behavior in response to actions.  The following event listeners are supported by all objects (some require colliders to be defined for the object):
-* ```onmouseover``` ```onmouseout``` ```onmousemove``` ```onclick``` ```onmousedown``` ```onmouseout```
+* ```onmouseover``` ```onmouseout``` ```onmousemove``` ```onclick``` ```onmousedown``` ```onmouseout``` ```onwheel```
 * ```ontouchstart``` ```ontouchmove``` ```ontouchend```
 * ```ongazeenter``` ```ongazemove``` ```ongazeleave``` ```ongazeactivate```
 * ```oncollision``` ```ontrigger```
