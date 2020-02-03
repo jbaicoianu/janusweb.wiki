@@ -78,8 +78,7 @@ You can also add event listeners to existing objects to add custom behavior in r
 * ```ontouchstart``` ```ontouchmove``` ```ontouchend```
 * ```ongazeenter``` ```ongazemove``` ```ongazeleave``` ```ongazeactivate```
 * ```oncollision``` ```ontrigger```
-* ```onobjectchange```
-* ```oncreate``` ```onupdate```
+* ```oncreate``` ```onupdate``` ```onobjectchange```
 * ```onloadstart``` ```onloadprogress``` ```onload```
 
 You can also respond to any of the custom elements that your element might emit using ```.dispatchEvent()```.  For instance, we can add handlers for when our ```<monster>``` objects start to attack, either in markup:
