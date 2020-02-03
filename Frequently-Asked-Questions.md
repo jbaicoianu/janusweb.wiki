@@ -7,10 +7,20 @@ This is a place to ask any questions you might have as you're learning to build 
 
   * [What file formats are supported?](#what-file-formats-are-supported)
   * [How do I make custom geometry?](#how-do-i-make-custom-geometry)
+  * [Can I generate rooms using code instead of markup?](#can-i-generate-rooms-using-code-instead-of-markup)
+  * [How do I use edit mode?](#how-do-i-use-edit-mode)
+  * [How do I make my room load faster?](#how-do-i-make-my-room-load-faster)
+  * [Can I attach objects to the player?](#can-i-attach-objects-to-the-player)
+  * [Can I control the camera?](#can-i-control-the-camera)
+  * [Can I render different views of the same scene, eg, to make a top-down minimap?](#can-i-render-different-views-of-the-same-scene-eg-to-make-a-top-down-minimap)
+  * [What do I need to know about collisions?](#what-do-i-need-to-know-about-collisions)
+  * [How do I add physical forces to my objects?](#how-do-i-add-physical-forces-to-my-objects)
   * [How do I set the default avatar for my room?](#how-do-i-set-the-default-avatar-for-my-room)
 * [Server](#server)
   * [Can I run my own presence server?](#can-i-run-my-own-presence-server)
-  * [
+  * [How many people can the server support at once?](#how-many-people-can-the-server-support-at-once)
+  * [How do I sync room changes across the network?](#how-do-i-sync-room-changes-across-the-network)
+  
 
 # Client
 ## How do I embed JanusWeb in my page?
