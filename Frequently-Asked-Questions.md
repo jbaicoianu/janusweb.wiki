@@ -1,7 +1,12 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
 * [Client](#Client)
-  * [How do I embed JanusWeb in my page?](#how-do-I-embed-JanusWeb-in-mypage)
+  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
+  * [How do I add interactive elements to my room?](#how-do-i-add-interactive-elements-to-my-room)
+  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
+  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
+  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
+  * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
 
 # Client
 ## How do I embed JanusWeb in my page?
