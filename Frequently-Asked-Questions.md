@@ -1,7 +1,9 @@
 This is a place to ask any questions you might have as you're learning to build with JanusWeb.
 
-* [Client](#Client)
+* [Client](#client)
   * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
+  * [Can I customize the client UI?](#can-i-customize-the-client-ui)
+* [Room Building(#room-building)
   * [How do I add interactive elements to my room?](#how-do-i-add-interactive-elements-to-my-room)
   * [What is the component repository, and how do I use it?](#what-is-the-component-repository-and-how-do-i-use-it)
 
@@ -36,6 +38,12 @@ The easiest way to do this is to pull in our hosted JS file and then use a ```<j
 </html>
 ```
 You can also self-host your own version of JanusWeb if you want to change any of the default settings.  Refer to the README for build instructions.
+
+## Can I customize the client UI?
+Yes, the JanusWeb UI is completely customizable, config-driven, and is built with a set of predefined custom element HTML UI elements like navigation, chat, inventory, and more.  You can style these components by overriding their styles in a custom CSS file, or you can define new custom elements which can be slotted into the UI as needed.
+
+The included UI is mostly built using Elation's included UI elements.  These could do with improved documentation and example of how to use them, but for now you can find a list of available components in the [Elation Elements submodule of the Elation repository](https://github.com/jbaicoianu/elation/tree/master/components/elements/scripts/ui)
+
 
 ## How do I add interactive elements to my room?
 The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
