@@ -191,6 +191,10 @@ However, while that functionality exists, it hasn't seen anywhere near the type 
 
 That being said, we were able to serve everyone's needs, hundreds of thousands of users navigating tens of thousands of worlds over 6 years, from the cheapest instance AWS has to offer and only rarely had this kind of issue.  If you're ever using JanusWeb in a scenario where you need to unlock more scale, please do let me know :)
 
+#### SSL
+Please note, due to browser security restrictions, you almost certainly want to be running your presence server with a valid SSL certificate signed by a trusted authority.  Browsers have moved lately to block "powerful features" like WebXR from being used on HTTP sites, citing concerns that HTTP might allow bad actors to "hijack your senses" and cause lasting physical and mental damage to users.
+
+What this means for you is that, if you're hosting Janus content on your own servers and want your users to be able to use the content in VR or AR, you're going to need to ensure that the content is hosted on HTTPS.  This means your presence server must also be set up to use SSL, and your client must be configured to connect via a wss:// URL.  Setting this up is a non-trivial task which varies based on your own hosting situation, so it's outside the scope of this document, but the two recommended free solutions are to use Lets Encrypt to get a free certificate then configure your presence server to use those certs, or to use a service which acts as a public SSL tunnel to your private servers.
 
 ## Can I customize the UI?
 
@@ -269,5 +273,6 @@ JanusWeb also has support for custom site translators, which can turn a URL host
 ## Can I render different views of the same scene, eg, to make a top-down minimap?
 
 ## What do I need to know about collisions?
+
 
 ## How do I add physical forces to my objects?
