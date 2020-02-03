@@ -259,10 +259,10 @@ room.registerElement('dcl-estate', {
 
 You can use ```this.createObject()``` to spawn objects underneath this top-level element (or any other element, for that matter), and they'll respect any position, orientation, and scaling that's applied to the nested objects' coordinate spaces.  You can also use ```room.createObject()``` to spawn objects at the top level of the room.
 
-### Generated room script (server side)
+### Generated room markup (server side)
 Some of our users in the past have done some very interesting experiments generating Janus markup on the server side.  You can use whatever logic and data sources to generate a room that's as complex as you want it to be, and you can use links between those worlds to create a whole self-contained ecosystem of your own.  Some people have hosted Janus worlds in MediaWiki, so that wiki edits get automatically translated into changes in the 3d world.  The possibilities of this technique are incredibly powerful, but vastly underexplored.
 
-### Generated room script (client side)
+### Generated room markup (client side)
 It's also possible to generate a markup string on the client side, and load the room directly from that.  This is a bit hacky, but it's certainly possible if you want things to be self contained.
 ```javascript
 // This string could be generated from a template, via string concatenation, fetched from a URL, or anything else
