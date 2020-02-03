@@ -3,7 +3,7 @@ This is a place to ask any questions you might have as you're learning to build 
 * [Client](#client)
   * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
   * [Can I customize the client UI?](#can-i-customize-the-client-ui)
-  * [How do I avoid CORS issues for my content?](how-do-i-avoid-cors-issues-for-my-content)
+  * [How do I avoid CORS issues for my content?](#how-do-i-avoid-cors-issues-for-my-content)
 * [Room Building](#room-building)
   * [How do I build a room?](#how-do-i-build-a-room)
   * [How do I add interactive elements to my room?](#how-do-i-add-interactive-elements-to-my-room)
