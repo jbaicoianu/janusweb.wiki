@@ -136,7 +136,9 @@ You can call these predefined elements into your page on the fly using either ma
    * video: mp4, webm
 
 ## How do I make custom geometry?
-If you wish to generate some custom geometry, you can define a JanusWeb asset that refers to a any Three.js object.  This can be used to import data from any arbitrary format (like loading Doom maps from .wad files), or it can be used to procedurally generate geometry using libraries (like trees generated with proctree.js).  Here's an example of creating a simple triangle, most of this is just standard Three.js buffergeometry boilerplate (see these [Three.js BufferGeometry examples](https://threejs.org/examples/?q=buffergeometry#webgl_buffergeometry) for more info)
+If you wish to generate some custom geometry, you can define a JanusWeb asset that refers to a any Three.js object.  This can be used to import geometry from any existing Three.js project (like THREE.ExtrudeGeometry, THREE.Water, etc), parse data from different sources (like loading Doom maps from .wad files, or generating a point cloud based on some JSON data), or it can be used to procedurally generate geometry using libraries (like trees generated with proctree.js).
+
+Here's an example of creating a simple triangle, most of this is just Three.js BufferGeometry boilerplate (see these [Three.js BufferGeometry examples](https://threejs.org/examples/?q=buffergeometry#webgl_buffergeometry) for more info)
 
 ```javascript
 room.registerElement('triangle', {
@@ -144,7 +146,7 @@ room.registerElement('triangle', {
     // Make a triangle with the points (-1,0,0), (0,0,1), (1, 0, 0)
     let geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 0, 0, 1, 1, 0, 0], 3));
-    geometry.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+    geometry.setAttribute('normal',   new THREE.Float32BufferAttribute([ 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
 
     let material = new THREE.MeshPhongMaterial({color: 0x00ff00});
     let mesh = new THREE.Mesh(geometry, material);
