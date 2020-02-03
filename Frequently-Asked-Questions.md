@@ -213,7 +213,7 @@ let ball = room.createObject('object', {
 ```
 In dev builds there is also an ```autosync="true"``` parameter which will continuously sync the object over the network, eg, so that physically-simulated objects get synced every frame.  Use ```autosync="true"``` instead of ```sync="true"```` to enable this behavior.  This will be available in the next release after 1.5.2.
 
-## Can I generate custom rooms using code instead of markup?
+## Can I generate rooms using code instead of markup?
 Absolutely!  There are several ways.
 
 ### Custom element
@@ -240,6 +240,8 @@ room.registerElement('dcl-estate', {
   }
 });
 ```
+
+You can use ```this.createObject()``` to spawn objects underneath this top-level element (or any other element, for that matter), and they'll respect any position, orientation, and scaling that's applied to the nested objects' coordinate spaces.  You can also use ```room.createObject()``` to spawn objects at the top level of the room.
 
 ### Generated room script (server side)
 Some of our users in the past have done some very interesting experiments generating Janus markup on the server side.  You can use whatever logic and data sources to generate a room that's as complex as you want it to be, and you can use links between those worlds to create a whole self-contained ecosystem of your own.  Some people have hosted Janus worlds in MediaWiki, so that wiki edits get automatically translated into changes in the 3d world.  The possibilities of this technique are incredibly powerful, but vastly underexplored.
