@@ -11,7 +11,6 @@ This is a place to ask any questions you might have as you're learning to build 
   * [What file formats are supported?](#what-file-formats-are-supported)
   * [How do I make custom geometry?](#how-do-i-make-custom-geometry)
   * [Can I generate rooms using code instead of markup?](#can-i-generate-rooms-using-code-instead-of-markup)
-  * [How do I use edit mode?](#how-do-i-use-edit-mode)
   * [How do I make my room load faster?](#how-do-i-make-my-room-load-faster)
   * [Can I attach objects to the player?](#can-i-attach-objects-to-the-player)
   * [Can I control the camera?](#can-i-control-the-camera)
@@ -54,8 +53,12 @@ There are several ways to build a room in JanusWeb, depending on what you are bu
 
 This object hierarchy can exist entirely in memory - for example, in the case of a scene that is generated entirely by a JS script, or in a sandbox room with multiple people editing - but generally it is loaded from markup, hosted in an HTML file that can be hosted anywhere you would normally host a website.  You can write this markup yourself by hand if you feel comfortable with that, or you can use the client's built-in editing tools to build the room, and then save the markup from the "view source" window.  You can also export the entire scene directly to glTF.
 
-The client's built-in edit mode lets you build your scene by dragging and dropping 3d models, images, sounds, and videos from your local hard drive, from remote websites, or from JanusWeb's inventory.  When an object is selected in edit mode, the following controls are enabled:
+For more info on Janus markup, refer to the [JanusVR Build Documentation](https://janusvr.com/docs/build/introtojml/index.html).
 
+The client's built-in edit mode also lets you build your scene by dragging and dropping 3d models, images, sounds, and videos from your local hard drive, from remote websites, or from JanusWeb's inventory.  When an object is selected in edit mode, the following controls are enabled:
+
+* ```right click```: select object, or cancel current selection
+* ```left click```: place object or accept current edit
 * ```ctrl+c```/```ctrl+v```: copy/paste selected object
 * ```tab```/```shift+tab```: cycle between position, rotation, scaling, or color modes
 * Mouse wheel: behavior depends on current edit mode
@@ -69,7 +72,6 @@ The client's built-in edit mode lets you build your scene by dragging and droppi
   * rotation: Snap position to nearest 45°, 15°, 5°, or 1.25°, respectively
   * scale: Snap scale to nearest 1, .1, .01, or .001, respectively
 
-For more info on Janus markup, refer to the [JanusVR Build Documentation](https://janusvr.com/docs/build/introtojml/index.html).
 
 ## How do I add interactive elements to my room?
 The recommended way to add interactivity is to define custom elements which represent various entities in your world.  For example, if you want to add monsters to your world, it might look something like this:
