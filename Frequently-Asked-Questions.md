@@ -3,6 +3,7 @@ This is a place to ask any questions you might have as you're learning to build 
 * [Client](#client)
   * [How do I embed JanusWeb in my page?](#how-do-i-embed-janusweb-in-my-page)
   * [Can I customize the client UI?](#can-i-customize-the-client-ui)
+  * [How do I avoid CORS issues for my content?](how-do-i-avoid-cors-issues-for-my-content)
 * [Room Building](#room-building)
   * [How do I build a room?](#how-do-i-build-a-room)
   * [How do I add interactive elements to my room?](#how-do-i-add-interactive-elements-to-my-room)
@@ -45,6 +46,16 @@ Yes, the JanusWeb UI is completely customizable, config-driven, and is built wit
 The included UI is mostly built using Elation's included UI elements.  These could do with improved documentation and example of how to use them, but for now you can find a list of available components in the [Elation Elements submodule](https://github.com/jbaicoianu/elation/tree/master/components/elements/scripts/ui) of Elation's GitHub repository.
 
 If you only need the UI to appear for 2D monitors and don't need any of those UI elements to be available in VR mode, then you could likely build your UI using any other UI toolkit you'd like (React, etc).  However, one of the primary advantages of using Elation Elements is that every custom element which extends the base Elation Element class can be rendered to a texture, which can then be used in the 3d world.  This makes it possible to do things like have an inventory UI component that can be mapped to an in-game tablet, or bring settings menus into VR.
+
+## How do I avoid CORS issues for my content?
+Ideally in order to avoid CORS issues, you should make sure that your host serves the ```Access-Control-Allow-Origin: *``` HTTP header for all of your room's assets.
+
+Knowing that this isn't always possible on every host, and in the interest of making it as easy as possible for people to create virtual worlds, JanusWeb also allows the client to specify a CORS proxy host which can be used to fetch the content from hosts which don't send the right headers.  Please note that now that Janus is no longer a company, this service is provided as a convenience to the community.  If you expect to send very large amounts of traffic through a Janus world and you need this functionality, it would be in your interest to run your own CORS proxy service instead of relying on ours.
+
+Be aware of the security considerations of this when building your app - if you plan to use JanusWeb to perform some privileged actions using some authenticated API, it may be in your interest to disable the CORS proxy and restrict users to only loading authorized content.
+
+
+
 
 # Room Building
 
