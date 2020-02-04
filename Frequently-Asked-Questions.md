@@ -295,13 +295,23 @@ janus.loadFromSource(myroomsource);
 ### Translator script
 JanusWeb also has support for custom site translators, which can turn a URL hosted on an external site into a series of virtual rooms, without needing to place markup on those sites.  The most fully-built-out translator we have in JanusWeb is the [Reddit translator](https://github.com/jbaicoianu/janusweb/blob/master/scripts/translators/reddit.js), which can take any URL for a subreddit, eg (https://reddit.com/r/popular), and instead of rendering the 2d site we make an XHR request to Reddit's JSON API, then use the data it returns to automatically generate a virtual world that represents the latest state of that subreddit.
 
-
-
-
-## How do I use edit mode?
-
 ## How do I make my room load faster?
+There are a number of different reasons rooms might load slower than expected.  The two main types of slowness come either from download size, and from parsing and processing all the data.
 
+### Download Optimizations
+* Use HTTP/2 for optimum delivery of content
+* If your server or file host supports Content-Encoding: gzip, you definitely want to use it!
+* Otherwise, you can gzip your models and JanusWeb will automatically decompress them.
+* JPG files tend to be smaller than PNG files.  Basis Universal textures are somewhere in-between.
+
+### Asset Optimizations
+* Consider your texture resolution and the number of textures involved in each material.  Maybe you don't need 4096x4096 diffuse+normal+roughness+metalness textures for every material that makes up an object, and can get away with 2048 or even 1024?
+* Using a power-of-two size for your textures means less processing on the CPU, we can upload the texture directly to the GPU and use it as-is
+* If your texture doesn't have alpha, consider using a JPG instead of a PNG
+* Alternatively, if your pipeline supports it, consider using Basis Universal for all textures.  Be sure to pre-generate mipmaps when generating the file.
+* If you're using a PNG, consider using the ```hasalpha="true"``` or ```hasalpha="false"``` on your ```<AssetImage>``` to avoid costly alpha detection
+* glTF models are the fastest to parse.  OBJ, STL, and PLY parse moderately quickly but use more memory.  FBX is slow to parse and triggers lots of GC during load time.
+ 
 
 ## Can I attach objects to the player?
 
