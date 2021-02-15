@@ -13,7 +13,7 @@ On the **Quest**, **Oculus Browser** (also Chromium based, but with a custom Web
 **Firefox** **DOES NOT support WebXR**, and as I understand it, does not currently have a team working on it.  They're still shipping with the old WebVR API though, and it is possible to run WebXR content in Firefox using the [WebXR polyfill](https://github.com/immersive-web/webxr-polyfill).  Currently (2/14/21) JanusWeb has some rendering issues which prevent the WebXR polyfill from displaying properly, but these should be resolved soon.
 
 ### Safari ❌
-**Safari** **DOES NOT support WebXR**.  There are rumblings that WebXR support is being actively worked on, but until they officially announce something there's no telling how long it's going to be, or what it's going to look like.  There are also a number of other Web APIs which Safari doesn't implement which occasionally cause the engine to stop working on iOS, so constant maintenance is required to keep even the 2d version running.  Currently (2/14/21) I'm being told that iOS only renders a black screen for any JanusWeb experiences, so some debug work is needed to restore **iOS** support.
+**Safari** **DOES NOT support WebXR**.  There are rumblings that WebXR support is being actively worked on, but until Apple officially announce something there's no telling how long it's going to be, or what it's going to look like.  There are also a number of other Web APIs which Safari doesn't implement which occasionally cause the engine to stop working on iOS, so constant maintenance is required to keep even the 2d version running.  Currently (2/14/21) I'm being told that iOS only renders a black screen for any JanusWeb experiences, so some debug work is needed to restore **iOS** support.
 
 ## Devices
 ### VR
