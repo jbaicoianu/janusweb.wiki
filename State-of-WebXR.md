@@ -16,16 +16,27 @@ On the Quest, **Oculus Browser** (also Chromium based, but with a custom WebXR i
 *Safari* DOES NOT support WebXR.  There are rumblings that WebXR support is being actively worked on, but until they officially announce something there's no telling how long it's going to be, or what it's going to look like.  There are also a number of other Web APIs which Safari doesn't implement which occasionally cause the engine to stop working on iOS, so constant maintenance is required to keep even the 2d version running.  Currently (2/14/21) I'm being told that iOS only renders a black screen for any JanusWeb experiences, so some debug work is needed to restore iOS support.
 
 ## Devices
-### Oculus Quest / Quest 2 ✔️
+### VR
+#### Oculus Quest / Quest 2 ✔️
 These devices offer a seamless WebXR experience.  Just load up Oculus Browser from the apps menu, and load the site you want to load on the quest.  Sites which offer WebXR support should present you with an "Enter VR" button - just click it and you're in!
 
 Some work is planned to make it even easier to load and authenticate experiences on your desktop or mobile and send the page directly to the Quest, but for now the biggest pain point is typing URLs and credentials into the browser in VR.  Oculus has recently added support for bluetooth keyboards and mice though, so for power users at least that option is now available.
 
-### Windows Mixed Reality ✔️
+#### Windows Mixed Reality ✔️
 For the most part it seems that Windows Mixed Reality headsets just work out of the box with Edge and Chrome.  In firefox, WebVR support relies on SteamVR, so you'll need to install [Windows Mixed Reality for SteamVR](https://store.steampowered.com/app/719950/Windows_Mixed_Reality_for_SteamVR/).  Once this is installed, your WMR headset should be available to use with WebVR experiences (and WebXR experiences, when the polyfill is in use).
 
-### Oculus Rift / Rift S ❗
+#### Oculus Rift / Rift S ❗
 Rift support is a bit touchy.  In theory, Oculus is now shipping its OpenXR implementation by default, and Chrome/Edge should be able to enumerate the device and display immersive VR experiences with tracked controllers.  In practice, I've been unable to get my Rift to work with WebXR for a few months now - it was all going well until I plugged in my WMR headset, and from then on I've been unable to get Chrome or Edge to recognize the Rift.  More debugging is needed - or maybe nuking everything from orbit and starting over.
 
-### HTC Vive / Valve Index ✔️
+#### HTC Vive / Valve Index ✔️
 Vive and Index should work out of the box with Chrome and Edge, but I haven't tested them yet myself.  The same caveats about Firefox as above apply - WebXR experiences will only be able to display in VR headsets in Firefox if they implement the polyfill.
+
+### AR
+#### Android Chrome ✔️
+AR mode is supported by JanusWeb on ARCore-enabled Android devices.
+
+#### Microsoft Hololens ❓
+I don't have access to a Hololens so I'm not sure how JanusWeb's AR support works on that platform.  If you have access to the device and would like to try and see how it goes, please reach out and any issues you might file would be greatly appreciated!
+
+#### Magic Leap ❓
+Same as above, if you have access to one of these devices and would like to help out with testing, it would be appreciated!
