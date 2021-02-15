@@ -9,7 +9,7 @@ Currently, the primary front-runners for WebXR support are all Chromium-based.  
 ### Oculus Browser ✔️
 On the Quest, **Oculus Browser** (also Chromium based, but with a custom WebXR implementation) has an excellent implementation of WebXR which works pretty reliably.  Note of course that since this is mobile-class hardware, rooms have to be specifically optimized in order to run well on the Quest, so many experiences built for desktops can still cause the Quest to get really unstable, and sometimes hard rebooting the device is necessary.
 
-### Firefox ❌ (but can be polyfilled)
+### Firefox ❗ (can be polyfilled)
 **Firefox** DOES NOT support WebXR, and as I understand it, does not currently have a team working on it.  They're still shipping with the old WebVR API though, and it is possible to run WebXR content in Firefox using the [WebXR polyfill](https://github.com/immersive-web/webxr-polyfill).  Currently (2/14/21) JanusWeb has some rendering issues which prevent the WebXR polyfill from displaying properly, but these should be resolved soon.
 
 ### Safari ❌
@@ -24,7 +24,7 @@ Some work is planned to make it even easier to load and authenticate experiences
 ### Windows Mixed Reality ✔️
 For the most part it seems that Windows Mixed Reality headsets just work out of the box with Edge and Chrome.  In firefox, WebVR support relies on SteamVR, so you'll need to install [Windows Mixed Reality for SteamVR](https://store.steampowered.com/app/719950/Windows_Mixed_Reality_for_SteamVR/).  Once this is installed, your WMR headset should be available to use with WebVR experiences (and WebXR experiences, when the polyfill is in use).
 
-### Oculus Rift / Rift S
+### Oculus Rift / Rift S ❗
 Rift support is a bit touchy.  In theory, Oculus is now shipping its OpenXR implementation by default, and Chrome/Edge should be able to enumerate the device and display immersive VR experiences with tracked controllers.  In practice, I've been unable to get my Rift to work with WebXR for a few months now - it was all going well until I plugged in my WMR headset, and from then on I've been unable to get Chrome or Edge to recognize the Rift.  More debugging is needed - or maybe nuking everything from orbit and starting over.
 
 ### HTC Vive / Valve Index ✔️
