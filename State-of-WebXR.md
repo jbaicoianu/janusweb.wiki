@@ -17,6 +17,7 @@ On the Quest, **Oculus Browser** (also Chromium based, but with a custom WebXR i
 
 ## Devices
 ### VR
+--------
 #### Oculus Quest / Quest 2 ✔️
 These devices offer a seamless WebXR experience.  Just load up Oculus Browser from the apps menu, and load the site you want to load on the quest.  Sites which offer WebXR support should present you with an "Enter VR" button - just click it and you're in!
 
@@ -32,8 +33,12 @@ Rift support is a bit touchy.  In theory, Oculus is now shipping its OpenXR impl
 Vive and Index should work out of the box with Chrome and Edge, but I haven't tested them yet myself.  The same caveats about Firefox as above apply - WebXR experiences will only be able to display in VR headsets in Firefox if they implement the polyfill.
 
 ### AR
+--------
 #### Android Chrome ✔️
 AR mode is supported by JanusWeb on ARCore-enabled Android devices.
+
+#### iOS Safari ❌
+As mentioned above, Safari does not currently support WebXR.  Currently (2/14/21), the only way to access ARKit functionality from the browser is to deliver a USDZ .reality file which iOS will handle natively.  In the future Safari might get WebXR support, or JanusWeb might get USDZ export support, but as of now we don't support AR in iOS.
 
 #### Microsoft Hololens ❓
 I don't have access to a Hololens so I'm not sure how JanusWeb's AR support works on that platform.  If you have access to the device and would like to try and see how it goes, please reach out and any issues you might file would be greatly appreciated!
