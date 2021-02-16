@@ -4,7 +4,7 @@ WebXR support has been a long time coming, and now it's finally here, but it's s
 
 ## Browsers
 ### Chromium ✔️
-Currently, the primary front-runners for WebXR support are all Chromium-based.  **Google Chrome** and **Microsoft Edge** are both known to generally support WebXR, but read on to see notes about specific devices.
+Currently, the primary front-runners for WebXR support are all Chromium-based.  **Google Chrome** and **Microsoft Edge** are both known to generally support WebXR, but read on to see notes about specific devices.  If your underlying system is already set up for desktop VR and you've got an OpenXR-compatible headset connected to your computer, you can load the site in your regular browser and either jump directly into an immersive VR session, or start off exploring in 2d and upgrade to immersive VR at any point, by clicking the "Enter VR" button.
 
 ### Oculus Browser ✔️
 On the **Quest**, **Oculus Browser** (also Chromium based, but with a custom WebXR implementation) has an excellent implementation of WebXR which works pretty reliably.  Note of course that since this is mobile-class hardware, rooms have to be specifically optimized in order to run well on the **Quest**, so many experiences built for desktops can still cause the **Quest** to get really unstable, and sometimes hard rebooting the device is necessary.
