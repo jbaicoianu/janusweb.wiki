@@ -70,25 +70,25 @@ What if we have a bunch of images, and we want to lay them out in a circle?  Jan
 </FireBoxRoom>
 ```
 
-Okay, cool.  So how do I go about defining my own components?  Well, let's take another example, and say we want an easy way to display an image with a caption.  Let's define a ```<CaptionedImage>``` element which does this for us.  We can inherit from the built-in ```<Image>``` class, and just add our own functionality without having to change anything else.
+Okay, cool.  So how do I go about defining my own components?  Well, let's take another example, and say we want an easy way to display an image with a caption.  Let's define a ```<captioned-image>``` element which does this for us.  We can inherit from the built-in ```<Image>``` class, and just add our own functionality without having to change anything else.
 
 Our markup will look like this
 ```xml
 <FireBoxRoom>
   <Assets>
-    <AssetScript src="captionedimage.js" />
+    <AssetScript src="captioned-image.js" />
   </Assets>
   <Room use_local_asset="room1">
-    <CaptionedImage image_id="http://i.imgur.com/ff3Wn06.png" caption="WebVR Fireworks Experiment" pos="-2 0 4" />
-    <CaptionedImage image_id="http://i.imgur.com/ByExCaO.png" caption="Teleporters" pos="0 0 4" />
-    <CaptionedImage image_id="http://i.imgur.com/2PQlhdB.png" caption="Sliders and Buttons" pos="2 0 4" />
+    <captioned-image image_id="http://i.imgur.com/ff3Wn06.png" caption="WebVR Fireworks Experiment" pos="-2 0 4" />
+    <captioned-image image_id="http://i.imgur.com/ByExCaO.png" caption="Teleporters" pos="0 0 4" />
+    <captioned-image image_id="http://i.imgur.com/2PQlhdB.png" caption="Sliders and Buttons" pos="2 0 4" />
   </Room>
 </FireBoxRoom>
 ```
 
-And **_captionedimage.js_** looks like this:
+And **_captioned-image.js_** looks like this:
 ```javascript
-room.registerElement('captionedimage', {
+room.registerElement('captioned-image', {
   image_id: '',
   caption: '',
   create() {
