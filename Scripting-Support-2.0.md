@@ -91,15 +91,36 @@ And **_captionedimage.js_** looks like this:
 room.registerElement('captionedimage', {
   image_id: '',
   caption: '',
-  createChildren: function() {
-     this.image = this.createObject('image', {
-       id: this.image_id
-     });
-     this.captionobject = this.createObject('text', {
-       pos: V(0,-.5,0),
-       text: this.caption
-     });
-  }
+  create() {
+    // Called when each instance of this object type is created
+    this.image = this.createObject('image', {
+      id: this.image_id
+    });
+    this.captionobject = this.createObject('text', {
+      pos: V(0,-.5,0),
+      text: this.caption,
+      col: 'white',
+    });
+
+    // Set up some event listeners to add interactivity.  Note that these mouse events are also emulated for VR, gamepads, and touchscreen devices as well
+    this.addEventListener('click', (ev) => this.handleClick(ev));
+    this.addEventListener('mouseover', (ev) => this.handleMouseOver(ev));
+    this.addEventListener('mouseout', (ev) => this.handleMouseOut(ev));
+  },
+  update(dt) {
+    // Perform some per-frame functionality here
+  },
+  handleClick(ev) {
+    // Do something when this event is selected with mouseclick, touchscreen tap, gamepad, or motion controller
+  },
+  handleMouseOver(ev) {
+    this.image.scale.set(1.1, 1.1, 1.1);
+    this.captionobject.col = 'green';
+  },
+  handleMouseOut(ev) {
+    this.image.scale.set(1, 1, 1);
+    this.captionobject.col = 'white';
+  },
 });
 ```
 
