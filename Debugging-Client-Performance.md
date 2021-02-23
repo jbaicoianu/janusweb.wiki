@@ -1,6 +1,6 @@
 WebGL runs on a wide variety of systems, but because of this wide support, it's common to encounter devices that exhibit poor behavior out of the box.  Often there are simple fixes to many performance problems that only need to be done once, to allow the browser to get the best performance out of the underlying hardware.
 
-# WebGL Report
+# [WebGL Report](https://webglreport.com/)
 If you're experiencing consistent black screens or poor performance even in simple worlds, the first thing to check is [WebGL Report](https://webglreport.com/).  This will tell you the capabilities of your system as seen by the browser, and give you some hints about what might be wrong.  Check to see if the "Unmasked Renderer" lists your GPU - if you've got a gaming desktop or a high-end laptop with an NVIDIA or AMD Radeon GPU, it should be listed here.
 
 ![WebGL Report Sample Report](https://user-images.githubusercontent.com/1833979/36088857-45cae06c-101c-11e8-80ce-754b99ce8ef8.png)
