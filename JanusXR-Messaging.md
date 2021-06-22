@@ -1,0 +1,36 @@
+JanusXR is ________
+ - a game engine
+ - for building social experiences
+ - collaborative
+ - the spatial web
+ - decentralized
+ - not controlled by anyone
+ - uncensored
+ - fun
+ - not for online banking
+ - a learning experience
+ - a waste of time
+ - looking forwards
+ - looking back
+ - building the future
+ - preserving the past
+ - compatible with your device
+ - fusing the real and virtual worlds
+ - some markup
+ - a programming environment
+ - a UI toolkit
+ - infinitely extensible
+ - whiteboxable
+ - the metaverse
+ - not the metaverse
+ - standing on the shoulders of giants
+ - application-agnostic
+ - pushing the envelope for virtual events
+ - an open source project
+ - a work in progress
+ - a labor of love
+ - sometimes a bit janky
+ - still alive
+ - a great experiment
+ - born from the ashes of JanusVR, Inc.
+ - in need of some help
