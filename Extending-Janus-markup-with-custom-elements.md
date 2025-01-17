@@ -77,3 +77,26 @@ room.registerElement('my-custom-thing', {
 ```
 
 ![Peek 2025-01-17 12-32](https://github.com/user-attachments/assets/1a6c8770-d023-4d75-92e9-120e5079e406)
+
+Great, it works - but the real power of building this way is how easy it is to reuse this. Let's add a bunch more!
+
+```xml
+<janus-viewer>
+  <assets>
+    <assetscript src="things.js" />
+  </assets>
+  <room use_local_asset="room1">
+    <my-custom-thing pos="0 0 4" col="purple" />
+    <my-custom-thing pos="-1 0 6" col="yellow" />
+    <my-custom-thing pos="-1 0 3" col="orange" cubesize=".4" />
+    <my-custom-thing pos="2 0 5" col="purple" cubesize="1.2" jumpspeed="15" explodedelay="500" />
+    <my-custom-thing pos="-2 0 4" col="red" />
+    <my-custom-thing pos=".5 0 6" col="green" />
+    <my-custom-thing pos="-.5 0 8" col="blue" />
+    <my-custom-thing pos="0 0 7" col="black" />
+  </room>
+</janus-viewer>
+```
+![Peek 2025-01-17 12-37](https://github.com/user-attachments/assets/ddb5afca-095e-43f3-b610-ebef5e3c48bf)
+
+As you can see, we can now create any number of our custom things, with different parameters, and they all work independently of each other without having to write any additional code to manage them. Each one is responsible for maintaining its own state - this behavior can be as complex as we need it to be for whatever it is we're building.
