@@ -31,7 +31,9 @@ let mything = room.createObject('my-custom-thing');
 ```
 
 ![image](https://github.com/user-attachments/assets/0a717fe0-1e60-4516-9c17-dfeab12663db)
-Of course, this basic object doesn't do anything, it doesn't even have any visible components. Let's extend it a bit, we'll make a cube that jumps in the air and explodes when clicked on:
+Of course, this basic object doesn't do anything, it doesn't even have any visible components. Let's extend it a bit, we'll make a cube that jumps in the air and explodes when clicked on.
+
+Pay special attention to the fact that we use `this.createObject()` and not `room.createObject()` - this creates objects as children of our custom element, which means they'll follow that object around wherever we place them in the room. Custom elements can of course spawn objects at the room level, eg, a gun would spawn bullets in the room rather than as a child of the gun - but when defining our "prefab" objects, we generally want to be creating children, not orphans.
 
 ```javascript
 room.registerElement('my-custom-thing', {
@@ -40,6 +42,7 @@ room.registerElement('my-custom-thing', {
   explodedelay: 1500,
   explosionsize: 2,
   create() {
+    // Create objects as children of our custom element
     this.cube = this.createObject('object', {
       id: 'cube',
       col: this.col, // pass through color from our base object's "col" attribute
