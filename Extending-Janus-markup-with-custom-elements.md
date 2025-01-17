@@ -1,0 +1,79 @@
+One of the most powerful features of JanusWeb is that any room can extend the markup with its own custom elements. Janus comes with a number of basic building blocks for you to build your experience with - `<object>`, `<image>`, `<particle>`, etc, and using room scripts you can add logic which uses instances of these built-in elements to do all kinds of things. But beyond a certain point, it becomes difficult to manage too many of these objects with room scripts.
+
+Custom elements are the solution to this problem. Instead of all of our logic existing at the room level, we can define custom elements which have self-contained logic, where each instance of the object is responsible for controlling itself, and we can create any number of instances of these objects in our room's markup or scripts. This is similar in concept to Unity's prefabs, or Blueprint classes in Unreal Engine.
+
+To define a custom element, we can write some code like this, and put it in a file, let's call it `things.js`:
+```javascript
+room.defineElement('my-custom-thing', {
+  create() {
+    // initialize object here
+  },
+  update() {
+    // run any per-frame code here
+  }
+});
+```
+
+We can now create our objects in markup:
+```xml
+<janus-viewer>
+  <assets>
+    <assetscript src="things.js" />
+  </assets>
+  <room use_local_asset="room1">
+    <my-custom-thing pos="0 0 4" col="purple" />
+  </room>
+</janus-viewer>
+```
+or in another room script:
+```javascript
+let mything = room.createObject('my-custom-thing');
+```
+
+![image](https://github.com/user-attachments/assets/0a717fe0-1e60-4516-9c17-dfeab12663db)
+Of course, this basic object doesn't do anything, it doesn't even have any visible components. Let's extend it a bit, we'll make a cube that jumps in the air and explodes when clicked on:
+
+```javascript
+room.registerElement('my-custom-thing', {
+  cubesize: .5,
+  jumpspeed: 10,
+  explodedelay: 1500,
+  explosionsize: 2,
+  create() {
+    this.cube = this.createObject('object', {
+      id: 'cube',
+      col: this.col, // pass through color from our base object's "col" attribute
+      scale: V(this.cubesize),
+      collision_id: 'cube'
+    });
+    this.cube.addEventListener('click', ev => this.jump());
+  },
+  update() {
+  },
+  jump() {
+    this.vel.y = this.jumpspeed;
+
+    // Add some gravity to the situation
+    this.addForce('gravity', V(0, -9.8, 0));
+
+    // Set our timer
+    setTimeout(() => this.explode(), this.explodedelay);
+  },
+  explode() {
+    // hide our cube...
+    this.cube.visible = false;
+
+    // and spawn a particle system to show some sparks
+    this.sparks = this.createObject('particle', {
+      vel: V(-this.explosionsize / 2),
+      rand_vel: V(this.explosionsize),
+      col: this.col,
+      count: 100,
+      rate: 100,
+      duration: 3
+    });
+  }
+});
+```
+
+![Peek 2025-01-17 12-32](https://github.com/user-attachments/assets/1a6c8770-d023-4d75-92e9-120e5079e406)
