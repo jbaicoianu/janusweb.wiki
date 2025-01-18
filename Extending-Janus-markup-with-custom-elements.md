@@ -87,20 +87,20 @@ room.registerElement('my-custom-thing', {
 ## More!
 Great, it works - but the real power of building this way is how easy it is to reuse this. Let's add a bunch more!
 
-```xml
+```diff
 <janus-viewer>
   <assets>
     <assetscript src="things.js" />
   </assets>
   <room use_local_asset="room1">
     <my-custom-thing pos="0 0 4" col="purple" />
-    <my-custom-thing pos="-1 0 6" col="yellow" />
-    <my-custom-thing pos="-1 0 3" col="orange" cubesize=".4" />
-    <my-custom-thing pos="2 0 5" col="purple" cubesize="1.2" jumpspeed="15" explodedelay="500" />
-    <my-custom-thing pos="-2 0 4" col="red" />
-    <my-custom-thing pos=".5 0 6" col="green" />
-    <my-custom-thing pos="-.5 0 8" col="blue" />
-    <my-custom-thing pos="0 0 7" col="black" />
++    <my-custom-thing pos="-1 0 6" col="yellow" />
++    <my-custom-thing pos="-1 0 3" col="orange" cubesize=".4" />
++    <my-custom-thing pos="2 0 5" col="purple" cubesize="1.2" jumpspeed="15" explodedelay="500" />
++    <my-custom-thing pos="-2 0 4" col="red" />
++    <my-custom-thing pos=".5 0 6" col="green" />
++    <my-custom-thing pos="-.5 0 8" col="blue" />
++    <my-custom-thing pos="0 0 7" col="black" />
   </room>
 </janus-viewer>
 ```
@@ -111,15 +111,15 @@ As you can see, we can now create any number of our custom things, with differen
 ## Custom Events
 Another thing we can do with our custom elements is to make them fire custom events when certain things happen. This allows us to build more advanced interactive behavior, where other objects in our room can react when things happen with our custom elements. To do this, we define some new `oneventname` properties on our object, and then call `this.dispatchEvent({type: 'eventname'})` in our code where we want the event to be fired. So extending our existing object, that would look like this:
 
-```javascript
+```diff
 room.registerElement('my-custom-thing', {
   cubesize: .5,
   jumpspeed: 10,
   explodedelay: 1000,
   explosionsize: 20,
 
-  onjump: new CustomEvent('jump'),
-  onexplode: new CustomEvent('explode'),
++  onjump: new CustomEvent('jump'),
++  onexplode: new CustomEvent('explode'),
 
   create() {
     this.mass = 1; // our object needs some mass if gravity is going to affect it
@@ -143,9 +143,9 @@ room.registerElement('my-custom-thing', {
     // Add some gravity to the situation
     this.addForce('gravity', V(0, -9.8, 0));
 
-    // Fire our "jump" event
-    this.dispatchEvent({type: 'jump'});
-
++    // Fire our "jump" event
++    this.dispatchEvent({type: 'jump'});
++
     // Count down to explosion
     setTimeout(() => this.explode(), this.explodedelay);
   },
@@ -167,23 +167,23 @@ room.registerElement('my-custom-thing', {
       duration: 10,
       loop: false,
     });
-
-    // Fire our "explode" event
-    this.dispatchEvent({type: 'explode'});
++
++    // Fire our "explode" event
++    this.dispatchEvent({type: 'explode'});
   }
 });
 ```
 
 We've added two new properties, `onjump` and `onexplode`, and two calls to `this.dispatchEvent()` in the `jump()` and `explode()` functions. We can now respond to these events in our markup. We have access to two special variables inside of our event handlers when specified in the markup: `this` refers to the object which fires the event, and `event` refers to the event object that was fired.
 
-```xml
+```diff
 <janus-viewer>
   <assets>
     <assetscript src="things.js" />
   </assets>
   <room use_local_asset="room1">
     <my-custom-thing pos="0 0 4" col="purple" />
-    <my-custom-thing pos="-1 0 6" col="yellow" onjump="this.angular.y = 10" onexplode="room.createObject('light', { pos: this.pos.clone() })" />
++    <my-custom-thing pos="-1 0 6" col="yellow" onjump="this.angular.y = 10" onexplode="room.createObject('light', { pos: this.pos.clone() })"/>
     <my-custom-thing pos="-1 0 3" col="orange" cubesize=".4" />
     <my-custom-thing pos="2 0 5" col="purple" cubesize="1.2" jumpspeed="15" explodedelay="500" />
     <my-custom-thing pos="-2 0 4" col="red" />
@@ -200,5 +200,5 @@ We can also add these events in scripts, to achieve the same result:
 ```javascript
 let myobject = room.createObject('my-custom-thing', { col: 'lime'});
 myobject.addEventListener('jump', ev => myobject.angular.y = 20);
-myobject.addEventListener('explode', ev => room.createObject('light', { pos: myobject.pos.clone());
+myobject.addEventListener('explode', ev => room.createObject('light', { pos: myobject.pos.clone() }));
 
